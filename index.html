@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- Google tag (gtag.js) — GA4 TEMFIND -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T4VPKXQ9Z3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T4VPKXQ9Z3');
+</script>
 <title>템찾기 TEMFIND — 못 구한 그 제품, 대신 살 수 있는 걸 찾아드려요</title>
 <meta name="description" content="다이소 리들샷, 본셉 레티놀 세럼, 두바이 초콜릿, 스탠리 퀜처. 지금 못 구하는 품절 인기템 4가지와 실제 후기로 고른 대체품 12가지를 가격·유사도·장단점으로 비교합니다." />
 <meta name="keywords" content="품절템, 대체품, 다이소 리들샷, 본셉 레티놀, 두바이 초콜릿, 스탠리 텀블러, 가성비 추천" />
@@ -739,6 +747,13 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* ---------- GA4 이벤트 ---------- */
+  function track(name, params) {
+    try {
+      if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+    } catch (e) { /* 측정 실패가 화면 동작을 막지 않게 */ }
+  }
+
   var state = { q: "", cat: "all", sort: "recommend" };
   var catLabel = {};
 
@@ -967,6 +982,7 @@
 
     $("#modalBrand").textContent = p.brand;
     $("#modalTitle").textContent = p.name;
+    track("view_item_modal", { item_id: p.id, item_name: p.name, category: p.category });
 
     var alts = p.alternatives.map(function (a) {
       var pros = a.pros.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
@@ -1017,6 +1033,14 @@
       '<p class="alts-note">‘원본 유사도’는 성분·사양·용도가 원본과 얼마나 겹치는지를 정리한 편집 점수이며, 제품 성능 등급이 아닙니다. 가격은 조사 시점 기준입니다.</p>' +
       (srcs ? '<div class="srcs"><h5>참고 자료</h5><ul>' + srcs + '</ul></div>' : '') +
       '<p class="modal-disc">' + esc(DATA.disclosure) + '</p>';
+
+    $$(".cta a", modalBody).forEach(function (a, idx) {
+      a.addEventListener("click", function () {
+        var alt = p.alternatives[idx];
+        if (!alt) return;
+        track("coupang_click", { item_id: p.id, item_name: p.name, alt_brand: alt.brand, alt_name: alt.name, alt_rank: idx + 1 });
+      });
+    });
 
     modal.setAttribute("open", "");
     document.body.style.overflow = "hidden";
