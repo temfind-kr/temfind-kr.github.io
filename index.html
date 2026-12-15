@@ -12,8 +12,8 @@
   gtag('config', 'G-T4VPKXQ9Z3');
 </script>
 <title>템찾기 TEMFIND — 못 구한 그 제품, 대신 살 수 있는 걸 찾아드려요</title>
-<meta name="description" content="다이소 리들샷, 본셉 레티놀 세럼, 두바이 초콜릿, 스탠리 퀜처. 지금 못 구하는 품절 인기템 4가지와 실제 후기로 고른 대체품 12가지를 가격·유사도·장단점으로 비교합니다." />
-<meta name="keywords" content="품절템, 대체품, 다이소 리들샷, 본셉 레티놀, 두바이 초콜릿, 스탠리 텀블러, 가성비 추천" />
+<meta name="description" content="치이카와 해피밀, 스타벅스 헬로키티, 다이슨 에어랩, 탄소매트, 스위치2, 락토핏·마그네슘까지. 지금 못 구하는 품절·인기템 24가지와 실제 후기로 고른 대체품 72가지를 가격·유사도·장단점으로 비교합니다." />
+<meta name="keywords" content="품절템, 대체품, 치이카와 해피밀, 스타벅스 헬로키티, 다이슨 에어랩, 한일의료기 탄소매트, 닌텐도 스위치2, 락토핏, 마그네슘, 오메가3, 가성비 추천" />
 <meta name="robots" content="index, follow" />
 <meta name="naver-site-verification" content="0a268996b7d3f91cf49a1f682e13fd6a2cab12da" />
 <meta name="google-site-verification" content="Fbg7QWDLf5PwKbxHwbRx2DEYhrqqvRRJyVBRoK5oJV0" />
@@ -23,7 +23,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="템찾기 TEMFIND" />
 <meta property="og:title" content="템찾기 TEMFIND — 못 구한 그 제품, 대신 살 수 있는 걸 찾아드려요" />
-<meta property="og:description" content="품절 인기템 4가지와 실제 후기로 고른 대체품 12가지. 가격·유사도·장단점을 한 번에 비교하세요." />
+<meta property="og:description" content="품절 인기템 24가지와 실제 후기로 고른 대체품 72가지. 가격·유사도·장단점을 한 번에 비교하세요." />
 <meta property="og:url" content="https://temfind-kr.github.io/" />
 <meta property="og:locale" content="ko_KR" />
 <meta name="twitter:card" content="summary" />
@@ -256,6 +256,10 @@
   .sorts button:hover{color:var(--ink-2)}
 
   .filters{display:flex;flex-wrap:wrap;gap:24px;border-bottom:var(--line);margin-bottom:30px}
+  @media (max-width:820px){
+    .filters{flex-wrap:nowrap;overflow-x:auto;gap:18px;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+    .filters::-webkit-scrollbar{display:none}
+  }
   .filters .chip{
     position:relative;font-size:13px;font-weight:500;color:var(--muted);
     padding:0 0 13px;transition:color .16s;white-space:nowrap;
@@ -266,7 +270,7 @@
 
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:2px;background:var(--line-color);border:var(--line)}
   .card{
-    position:relative;display:flex;flex-direction:column;text-align:left;
+    position:relative;display:flex;flex-direction:column;height:100%;text-align:left;
     background:#fff;border:0;padding:0;overflow:hidden;
     transition:background .2s, transform .34s cubic-bezier(.2,.7,.3,1), box-shadow .34s ease;
   }
@@ -301,6 +305,7 @@
   .card .one-line{
     margin:0;font-size:12.8px;line-height:1.62;color:var(--ink-3);letter-spacing:-.012em;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    min-height:calc(1.62em * 2);
   }
   .card-meta,
   .card-foot{
@@ -576,7 +581,7 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-meta">
-        <span class="eyebrow">Temfind · Vol.04</span>
+        <span class="eyebrow">Temfind · Vol.05</span>
         <span class="rule"></span>
         <span class="eyebrow" style="letter-spacing:.14em">Dec 2026 · Seoul</span>
       </div>
@@ -584,13 +589,13 @@
       <div class="hero-center">
         <h1>못 구한 그 제품,<br /><span class="em">대신 살 수 있는 걸</span> 찾아드려요.</h1>
         <p class="hero-sub">
-          다이소 오픈런부터 두바이 초콜릿까지, 매대에서 사라진 인기템을 모았습니다.
+          치이카와 해피밀부터 두바이 초콜릿, 다이슨 에어랩·탄소매트·유산균까지 — 12월에 매대에서 사라진 인기템을 모았습니다.
           각 제품마다 <b>실제 후기로 고른 대체품 3가지</b>를 가격·유사도·장단점으로 나란히 비교했어요.
         </p>
 
         <form class="search" role="search" id="searchForm" onsubmit="return false;">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
-          <input id="q" type="search" placeholder="상품명·브랜드·키워드로 검색 (예: 리들샷, 텀블러)" aria-label="품절템 검색" autocomplete="off" />
+          <input id="q" type="search" placeholder="상품명·브랜드·키워드로 검색 (예: 치이카와, 에어랩, 마그네슘)" aria-label="품절템 검색" autocomplete="off" />
           <button type="button" id="searchBtn">
             <span>검색</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
@@ -601,8 +606,8 @@
       </div>
 
       <div class="stats">
-        <div><strong class="num">4</strong><span>품절·구하기 힘든 템</span></div>
-        <div><strong class="num">12</strong><span>실후기 기반 대체품</span></div>
+        <div><strong class="num" id="statItems">24</strong><span>품절·구하기 힘든 템</span></div>
+        <div><strong class="num" id="statAlts">72</strong><span>실후기 기반 대체품</span></div>
         <div><strong class="num">2026.12</strong><span>가격 조사 시점</span></div>
       </div>
 
@@ -638,7 +643,7 @@
       <div class="grid" id="cards"></div>
       <div class="empty" id="empty" hidden>
         <strong>그 키워드로는 아직 정리한 템이 없어요.</strong>
-        <span>‘리들샷’, ‘레티놀’, ‘초콜릿’, ‘텀블러’로 다시 찾아보세요.</span>
+        <span>‘치이카와’, ‘에어랩’, ‘탄소매트’, ‘마그네슘’으로 다시 찾아보세요.</span>
       </div>
     </div>
   </section>
@@ -707,7 +712,7 @@
     </p>
     <div class="foot-bottom">
       <span class="copy">© 2026 TEMFIND</span>
-      <span class="eyebrow" style="letter-spacing:.18em">Vol.04 — 2026.12</span>
+      <span class="eyebrow" style="letter-spacing:.18em">Vol.05 — 2026.12</span>
     </div>
     <div class="ad ad-foot">
       <div>
@@ -737,7 +742,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="data.js?v=20261215-2"></script>
+<script src="data.js?v=20261215-3"></script>
 <script>
 (function () {
   "use strict";
@@ -779,6 +784,16 @@
     else card.classList.add("is-in");
   }
   DATA.categories.forEach(function (c) { catLabel[c.id] = c.label; });
+
+  /* ---------- 히어로 통계 (데이터에서 자동 계산) ---------- */
+  var statItems = $("#statItems");
+  var statAlts = $("#statAlts");
+  if (statItems) statItems.textContent = DATA.products.length;
+  if (statAlts) {
+    statAlts.textContent = DATA.products.reduce(function (n, p) {
+      return n + ((p.alternatives || []).length);
+    }, 0);
+  }
 
   /* ---------- 제품 일러스트 (SVG) ---------- */
   var ART = {
@@ -822,6 +837,213 @@
         '<path d="M242 124c26 4 26 60 0 64" fill="none"/>' +
         '<path d="M168 150h64" stroke="rgba(15,17,21,.08)"/>' +
         '<path d="M164 160h72" stroke="rgba(226,59,34,.28)"/>' +
+      '</g>',
+    "happy-meal-chiikawa":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M150 178h100l-8 44h-84z" fill="#fff"/>' +
+        '<path d="M150 178c0-16 22-26 50-26s50 10 50 26" fill="#fff"/>' +
+        '<circle cx="200" cy="150" r="22" fill="#fff"/>' +
+        '<circle cx="193" cy="147" r="2.2" fill="#1B1C1F" stroke="none"/>' +
+        '<circle cx="207" cy="147" r="2.2" fill="#1B1C1F" stroke="none"/>' +
+        '<path d="M195 157c3 3 7 3 10 0"/>' +
+        '<path d="M186 128c3-6 9-8 14-6M214 128c-3-6-9-8-14-6"/>' +
+        '<path d="M168 196h64" stroke="rgba(226,59,34,.4)"/>' +
+      '</g>',
+    "chiikawa-plush":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M170 122c-4-18 6-30 16-30s14 8 14 18"/>' +
+        '<path d="M230 122c4-18-6-30-16-30s-14 8-14 18"/>' +
+        '<path d="M200 108c26 0 42 16 42 44 0 30-18 52-42 52s-42-22-42-52c0-28 16-44 42-44z" fill="#fff"/>' +
+        '<circle cx="186" cy="160" r="2.6" fill="#1B1C1F" stroke="none"/>' +
+        '<circle cx="214" cy="160" r="2.6" fill="#1B1C1F" stroke="none"/>' +
+        '<path d="M193 174c4 4 10 4 14 0"/>' +
+        '<path d="M158 208c14 12 70 12 84 0" stroke="rgba(15,17,21,.12)"/>' +
+      '</g>',
+    "chiikawa-keyring":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<circle cx="200" cy="92" r="16"/>' +
+        '<circle cx="200" cy="92" r="7" stroke="rgba(15,17,21,.25)"/>' +
+        '<path d="M200 108v14"/>' +
+        '<rect x="176" y="122" width="48" height="40" rx="8" fill="#fff"/>' +
+        '<path d="M200 162c26 0 34 18 34 40s-14 34-34 34-34-12-34-34 8-40 34-40z" fill="#fff"/>' +
+        '<circle cx="188" cy="196" r="2.4" fill="#1B1C1F" stroke="none"/>' +
+        '<circle cx="212" cy="196" r="2.4" fill="#1B1C1F" stroke="none"/>' +
+        '<path d="M194 208c4 3 8 3 12 0"/>' +
+      '</g>',
+    "sb-hello-kitty":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M160 150c-8-14-4-30 10-34 6-2 12 2 14 8"/>' +
+        '<path d="M240 150c8-14 4-30-10-34-6-2-12 2-14 8"/>' +
+        '<path d="M156 160c0-14 20-24 44-24s44 10 44 24v34c0 18-20 30-44 30s-44-12-44-30z" fill="#fff"/>' +
+        '<circle cx="186" cy="176" r="2.6" fill="#1B1C1F" stroke="none"/>' +
+        '<circle cx="214" cy="176" r="2.6" fill="#1B1C1F" stroke="none"/>' +
+        '<path d="M192 200h16" stroke="rgba(226,59,34,.45)"/>' +
+        '<path d="M244 172c20 4 20 34 0 38"/>' +
+        '<path d="M160 216h80" stroke="rgba(15,17,21,.1)"/>' +
+      '</g>',
+    "wiggle-wiggle":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M178 96c0-10 8-18 18-18s18 8 18 18"/>' +
+        '<path d="M196 96v22"/>' +
+        '<rect x="150" y="118" width="92" height="76" rx="10" fill="#fff"/>' +
+        '<path d="M150 144h92" stroke="rgba(15,17,21,.12)"/>' +
+        '<path d="M196 118v76" stroke="rgba(15,17,21,.12)"/>' +
+        '<circle cx="177" cy="160" r="2.4" fill="#1B1C1F" stroke="none"/>' +
+        '<circle cx="215" cy="160" r="2.4" fill="#1B1C1F" stroke="none"/>' +
+        '<path d="M186 176c4 4 10 4 14 0"/>' +
+        '<path d="M162 206h68" stroke="rgba(226,59,34,.3)"/>' +
+      '</g>',
+    "dyson-airwrap-id":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M200 64v40"/>' +
+        '<rect x="184" y="104" width="32" height="40" rx="10" fill="#fff"/>' +
+        '<rect x="172" y="144" width="56" height="96" rx="22" fill="#fff"/>' +
+        '<path d="M172 172h56" stroke="rgba(15,17,21,.1)"/>' +
+        '<circle cx="200" cy="196" r="7" stroke="rgba(226,59,34,.5)"/>' +
+        '<path d="M200 164v-8" stroke="rgba(15,17,21,.2)"/>' +
+        '<path d="M228 120c12 8 12 26 0 34" stroke="rgba(15,17,21,.15)"/>' +
+        '<path d="M170 246c24 6 60 6 84 0" stroke="rgba(15,17,21,.08)"/>' +
+      '</g>',
+    "hanil-carbon-mat":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<rect x="120" y="140" width="160" height="66" rx="8" fill="#fff"/>' +
+        '<path d="M120 162h160M120 184h160" stroke="rgba(15,17,21,.12)"/>' +
+        '<path d="M138 140v66M262 140v66" stroke="rgba(15,17,21,.08)"/>' +
+        '<path d="M206 206c0 14 0 22-6 30"/>' +
+        '<rect x="178" y="236" width="44" height="24" rx="6" fill="#fff"/>' +
+        '<circle cx="190" cy="248" r="3" stroke="rgba(226,59,34,.6)"/>' +
+        '<path d="M204 248h10" stroke="rgba(15,17,21,.2)"/>' +
+        '<path d="M140 124c8-6 20-8 30-4M232 120c9-4 20-2 28 4" stroke="rgba(15,17,21,.12)"/>' +
+      '</g>',
+    "ynt-humidifier":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M200 74v18"/>' +
+        '<path d="M186 92c-6 0-10 5-10 11v6h48v-6c0-6-4-11-10-11z" fill="#fff"/>' +
+        '<path d="M166 116c0-6 5-11 11-11h46c6 0 11 5 11 11v104c0 10-8 18-18 18h-32c-10 0-18-8-18-18z" fill="#fff"/>' +
+        '<path d="M166 150h68" stroke="rgba(15,17,21,.1)"/>' +
+        '<circle cx="200" cy="188" r="16" stroke="rgba(15,17,21,.18)"/>' +
+        '<path d="M182 232h36" stroke="rgba(226,59,34,.35)"/>' +
+        '<path d="M150 112c-6-10-2-20 6-24M250 112c6-10 2-20-6-24" stroke="rgba(15,17,21,.12)"/>' +
+      '</g>',
+    "nintendo-switch2":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<rect x="150" y="108" width="100" height="96" rx="8" fill="#fff"/>' +
+        '<rect x="164" y="122" width="72" height="68" rx="2" stroke="rgba(15,17,21,.25)"/>' +
+        '<rect x="120" y="108" width="30" height="96" rx="14" fill="#fff"/>' +
+        '<rect x="250" y="108" width="30" height="96" rx="14" fill="#fff"/>' +
+        '<circle cx="135" cy="140" r="4" stroke="rgba(15,17,21,.3)"/>' +
+        '<circle cx="265" cy="172" r="4" stroke="rgba(15,17,21,.3)"/>' +
+        '<path d="M186 158h28M200 144v28" stroke="rgba(15,17,21,.1)"/>' +
+        '<path d="M150 214h100" stroke="rgba(226,59,34,.3)"/>' +
+      '</g>',
+    "logitech-superstrike":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M200 96c34 0 54 22 54 54 0 36-22 58-54 58s-54-22-54-58c0-32 20-54 54-54z" fill="#fff"/>' +
+        '<path d="M200 96v52" stroke="rgba(15,17,21,.18)"/>' +
+        '<rect x="194" y="118" width="12" height="26" rx="6" stroke="rgba(15,17,21,.25)"/>' +
+        '<path d="M176 208c16 6 32 6 48 0" stroke="rgba(15,17,21,.1)"/>' +
+        '<path d="M152 132c-10 16-12 40-6 60" stroke="rgba(15,17,21,.12)"/>' +
+        '<path d="M248 132c10 16 12 40 6 60" stroke="rgba(15,17,21,.12)"/>' +
+        '<path d="M200 208v10" stroke="rgba(226,59,34,.45)"/>' +
+      '</g>',
+    "xmas-tree":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M200 82l30 50h-18l26 44h-22l26 44H158l26-44h-22l26-44h-18z" fill="#fff"/>' +
+        '<path d="M188 220h24v22h-24z" fill="#fff"/>' +
+        '<circle cx="186" cy="140" r="3" fill="rgba(226,59,34,.7)" stroke="none"/>' +
+        '<circle cx="214" cy="172" r="3" fill="rgba(226,59,34,.7)" stroke="none"/>' +
+        '<circle cx="196" cy="198" r="3" fill="rgba(226,59,34,.7)" stroke="none"/>' +
+        '<path d="M200 66l6 10h-12z" fill="#fff"/>' +
+        '<path d="M164 242h72" stroke="rgba(15,17,21,.1)"/>' +
+      '</g>',
+    "diary-2027":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<rect x="144" y="96" width="100" height="140" rx="8" fill="#fff"/>' +
+        '<path d="M158 96v140" stroke="rgba(15,17,21,.15)"/>' +
+        '<rect x="236" y="112" width="18" height="46" rx="4" fill="#fff"/>' +
+        '<path d="M170 136h56M170 156h56" stroke="rgba(15,17,21,.18)"/>' +
+        '<path d="M170 176h34" stroke="rgba(226,59,34,.35)"/>' +
+        '<path d="M178 200h40M178 212h24" stroke="rgba(15,17,21,.1)"/>' +
+        '<path d="M144 108h100" stroke="rgba(15,17,21,.06)"/>' +
+      '</g>',
+    "dermafactory-niacinamide":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<rect x="188" y="84" width="24" height="22" rx="4" fill="#fff"/>' +
+        '<path d="M200 106v18"/>' +
+        '<path d="M182 124h36l10 22v84c0 8-6 14-14 14h-28c-8 0-14-6-14-14v-84z" fill="#fff"/>' +
+        '<path d="M172 176h56" stroke="rgba(15,17,21,.1)"/>' +
+        '<rect x="184" y="188" width="32" height="34" rx="2" stroke="rgba(15,17,21,.18)"/>' +
+        '<path d="M190 200h20M190 208h12" stroke="rgba(15,17,21,.2)"/>' +
+        '<path d="M206 84v-10" stroke="rgba(226,59,34,.4)"/>' +
+      '</g>',
+    "cepolab-essence":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<rect x="190" y="80" width="20" height="18" rx="3" fill="#fff"/>' +
+        '<path d="M200 98v14"/>' +
+        '<rect x="178" y="112" width="44" height="24" rx="6" fill="#fff"/>' +
+        '<path d="M172 136h56v108c0 6-4 10-10 10h-36c-6 0-10-4-10-10z" fill="#fff"/>' +
+        '<path d="M172 176h56" stroke="rgba(15,17,21,.1)"/>' +
+        '<rect x="182" y="188" width="36" height="40" rx="2" stroke="rgba(15,17,21,.16)"/>' +
+        '<path d="M188 202h24M188 210h14" stroke="rgba(15,17,21,.18)"/>' +
+        '<path d="M198 118h6" stroke="rgba(226,59,34,.4)"/>' +
+      '</g>',
+    "gua-sha":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M200 220c-30-18-56-40-56-66 0-22 18-36 38-30 8 2 14 8 18 16 4-8 10-14 18-16 20-6 38 8 38 30 0 26-26 48-56 66z" fill="#fff"/>' +
+        '<path d="M200 132v64" stroke="rgba(15,17,21,.1)"/>' +
+        '<path d="M170 214c18 4 42 4 60 0" stroke="rgba(15,17,21,.08)"/>' +
+        '<path d="M186 154c-6 8-6 18 0 26" stroke="rgba(15,17,21,.12)"/>' +
+        '<path d="M214 154c6 8 6 18 0 26" stroke="rgba(15,17,21,.12)"/>' +
+        '<circle cx="200" cy="186" r="2.4" fill="rgba(226,59,34,.5)" stroke="none"/>' +
+      '</g>',
+    "gwamegi":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M140 168c22-26 50-38 80-38 26 0 44 10 52 22-10 16-34 30-64 34-28 4-52-2-68-18z" fill="#fff"/>' +
+        '<path d="M272 152l22-14v44l-22-14z" fill="#fff"/>' +
+        '<path d="M196 148c8 8 8 22 0 30" stroke="rgba(15,17,21,.15)"/>' +
+        '<path d="M150 130c8-20 26-30 44-26" stroke="rgba(15,17,21,.12)"/>' +
+        '<path d="M138 198c30 10 78 10 108-2" stroke="rgba(15,17,21,.1)"/>' +
+        '<circle cx="222" cy="146" r="2.6" fill="#1B1C1F" stroke="none"/>' +
+        '<path d="M120 96l24 20M112 118l18 12" stroke="rgba(226,59,34,.25)"/>' +
+      '</g>',
+    "kancho-hoppang":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M200 116c32 0 54 20 54 50 0 32-24 56-54 56s-54-24-54-56c0-30 22-50 54-50z" fill="#fff"/>' +
+        '<path d="M160 172c26 12 54 12 80 0" stroke="rgba(15,17,21,.1)"/>' +
+        '<path d="M176 148c8-6 16-6 24 0" stroke="rgba(15,17,21,.14)"/>' +
+        '<path d="M186 138h28" stroke="rgba(226,59,34,.35)"/>' +
+        '<path d="M182 214c12 4 24 4 36 0" stroke="rgba(15,17,21,.1)"/>' +
+        '<path d="M150 108c-6-10-2-20 6-24M250 108c6-10 2-20-6-24" stroke="rgba(15,17,21,.1)"/>' +
+      '</g>',
+    "omega3-rtg":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<rect x="176" y="86" width="48" height="20" rx="4" fill="#fff"/>' +
+        '<path d="M168 106h64v114c0 8-6 14-14 14h-36c-8 0-14-6-14-14z" fill="#fff"/>' +
+        '<rect x="180" y="126" width="40" height="64" rx="2" stroke="rgba(15,17,21,.16)"/>' +
+        '<ellipse cx="200" cy="146" rx="12" ry="8" stroke="rgba(226,59,34,.4)"/>' +
+        '<path d="M186 166h28M186 176h18" stroke="rgba(15,17,21,.16)"/>' +
+        '<path d="M262 168c10 0 16 8 16 18s-6 18-16 18-16-8-16-18 6-18 16-18z" fill="#fff"/>' +
+        '<path d="M146 168c10 0 16 8 16 18s-6 18-16 18-16-8-16-18 6-18 16-18z" fill="#fff"/>' +
+      '</g>',
+    "magnesium-lactate":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<rect x="174" y="82" width="52" height="18" rx="4" fill="#fff"/>' +
+        '<path d="M166 100h68v96c0 8-6 14-14 14h-40c-8 0-14-6-14-14z" fill="#fff"/>' +
+        '<rect x="178" y="118" width="44" height="56" rx="2" stroke="rgba(15,17,21,.16)"/>' +
+        '<path d="M186 136h28M186 148h28M186 160h16" stroke="rgba(15,17,21,.15)"/>' +
+        '<path d="M254 210c8 0 14 6 14 13s-6 13-14 13-14-6-14-13 6-13 14-13z" fill="#fff"/>' +
+        '<path d="M152 214c8 0 14 6 14 13s-6 13-14 13-14-6-14-13 6-13 14-13z" fill="#fff"/>' +
+        '<path d="M247 220h14M154 227h12" stroke="rgba(226,59,34,.3)"/>' +
+      '</g>',
+    "lactofit-probiotics":
+      '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
+        '<path d="M168 96h20l6 14v108c0 6-4 10-10 10h-12c-6 0-10-4-10-10V110z" fill="#fff"/>' +
+        '<path d="M212 96h20l6 14v108c0 6-4 10-10 10h-12c-6 0-10-4-10-10V110z" fill="#fff"/>' +
+        '<path d="M168 112h20M212 112h20" stroke="rgba(15,17,21,.18)"/>' +
+        '<path d="M172 150h12M172 162h12M216 150h12M216 162h12" stroke="rgba(15,17,21,.13)"/>' +
+        '<path d="M174 186h60" stroke="rgba(226,59,34,.3)"/>' +
+        '<path d="M244 196c10 0 18 8 18 18s-8 18-18 18-18-8-18-18 8-18 18-18z" stroke="rgba(15,17,21,.2)"/>' +
+        '<path d="M150 202c-8 4-14 12-14 20" stroke="rgba(15,17,21,.12)"/>' +
       '</g>',
     "default":
       '<g stroke="#1B1C1F" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">' +
