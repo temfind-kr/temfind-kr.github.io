@@ -367,7 +367,7 @@ window.TEMFIND_DATA = {
           pros: ["해피밀 3세트 값으로 정품 인형 1개", "미니소 국내 매장·온라인에서 바로 수령", "피규어보다 파손 위험이 적음"],
           cons: ["해피밀 전용 디자인은 아님", "인기 캐릭터는 색상 선택이 줄어듦", "배송비 별도(3,500원)"],
           coupangQuery: "미니소 치이카와 헤어스타일 인형 롭이어",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFa3lryua"
         },
         {
           rank: 2,
@@ -382,7 +382,7 @@ window.TEMFIND_DATA = {
           pros: ["우사기 단품 선택 가능", "20cm로 책상·침대에 두기 적당", "1만 5천원대"],
           cons: ["병행·비공식 상품이 섞여 있음", "정품 택 확인 필요", "색상별 재고 편차"],
           coupangQuery: "먼작귀 우사기 인형 20cm",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFdqbtPBA"
         },
         {
           rank: 3,
@@ -397,7 +397,7 @@ window.TEMFIND_DATA = {
           pros: ["12월 17일 2차 출시 전에 미리 확보", "모몽가 단품 지명 구매", "해피밀 리셀가와 비슷한 수준"],
           cons: ["해피밀 한정판은 아님", "개당 2만원대", "판매처 재고가 적음"],
           coupangQuery: "모몽가 마스코트 인형 쿠지",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFe8WtcRM"
         }
       ],
       sources: [
@@ -444,7 +444,7 @@ window.TEMFIND_DATA = {
           pros: ["대형 사이즈를 1만 7천원대에", "세 캐릭터 중 선택 가능", "배송비 무료"],
           cons: ["정품 보증 없음", "충전재 밀도 편차", "세탁 시 모양 변형 주의"],
           coupangQuery: "먼작귀 대형 인형 우사기",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFgKbAc2K"
         },
         {
           rank: 2,
@@ -459,7 +459,7 @@ window.TEMFIND_DATA = {
           pros: ["리뷰 450건·평점 4.94", "미니소 매장에서 직접 확인 가능", "2만 원 초반"],
           cons: ["공식 라이선스 상품과 디자인 차이", "배송비 5,000원", "재고 회전이 빠름"],
           coupangQuery: "미니소 치이카와 봉제인형",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFh2XyRky"
         },
         {
           rank: 3,
@@ -474,7 +474,7 @@ window.TEMFIND_DATA = {
           pros: ["우사기 단일 디자인", "쿠션으로 쓸 수 있는 크기", "정가 대비 46% 할인"],
           cons: ["서서 세우기 어려움", "배송비 3,000원", "시즌 한정 재고"],
           coupangQuery: "미니소 먼작귀 우사기 쿠션 인형",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFjac7oOq"
         }
       ],
       sources: [
@@ -520,7 +520,7 @@ window.TEMFIND_DATA = {
           pros: ["캐릭터 지정 구매", "1만 원대 초반", "가방·에어팟 케이스에 달기 좋은 크기"],
           cons: ["배송비 6,000원", "리뷰 수가 적음", "시리즈 소진이 빠름"],
           coupangQuery: "미니소 치이카와 키링 우사기",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFkPg6kM0"
         },
         {
           rank: 2,
@@ -535,7 +535,7 @@ window.TEMFIND_DATA = {
           pros: ["1만 원 이하로 살 수 있는 우사기", "스트레스볼로도 사용", "평점 4.99"],
           cons: ["정품 라이선스 아님", "변색·때 주의", "배송비 3,000원"],
           coupangQuery: "먼작귀 우사기 키링 스트레스볼",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFlXgM09A"
         },
         {
           rank: 3,
@@ -550,7 +550,7 @@ window.TEMFIND_DATA = {
           pros: ["포대기·중치마 디테일", "우사기 단일 디자인", "소장용 구성"],
           cons: ["4만 원대 가격", "리뷰 표본 적음", "배송비 3,500원"],
           coupangQuery: "치이카와 포대기 우사기 인형",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFm5J8smG"
         }
       ],
       sources: [
@@ -596,7 +596,7 @@ window.TEMFIND_DATA = {
           pros: ["산리오 정품", "스타벅스 머그보다 저렴", "피규어 캡 디자인"],
           cons: ["350mL로 용량이 작음", "배송비 별도", "보온 지속시간은 짧은 편"],
           coupangQuery: "산리오 헬로키티 우주캡슐 텀블러 350ml",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFou2l9sO"
         },
         {
           rank: 2,
@@ -611,7 +611,7 @@ window.TEMFIND_DATA = {
           pros: ["머그형 손잡이", "일본 스케이터 정품", "400mL"],
           cons: ["리뷰 표본 적음", "보온 지속시간 짧음", "색상 선택 제한"],
           coupangQuery: "스케이터 헬로키티 머그 텀블러 400ml",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFpQjSY1Y"
         },
         {
           rank: 3,
@@ -626,7 +626,7 @@ window.TEMFIND_DATA = {
           pros: ["1만 원대·로켓배송", "500mL 실사용 용량", "원터치 뚜껑"],
           cons: ["정품 라이선스 표기 불명확", "디자인 완성도는 낮음", "보온력은 평범"],
           coupangQuery: "헬로키티 보온보냉 텀블러 500ml",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFqRNV1eC"
         }
       ],
       sources: [
@@ -673,7 +673,7 @@ window.TEMFIND_DATA = {
           pros: ["자사몰이 올리브영보다 5,100원 저렴", "메탈 소재로 내구성", "위글프렌즈·스마일위러브 등 디자인 선택"],
           cons: ["품절 색상이 잦음", "3만 원 미만 배송비 3,000원", "참 고리 별도 구매 필요"],
           coupangQuery: "위글위글 메탈 참 키링",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFse4AbOC"
         },
         {
           rank: 2,
@@ -688,7 +688,7 @@ window.TEMFIND_DATA = {
           pros: ["캐릭터 콜라보 한정 디자인", "W컨셉에서 12% 할인", "선물용으로 무난"],
           cons: ["30,000원 미만 배송비 3,000원", "색상·재고 변동", "시즌 상품"],
           coupangQuery: "위글위글 카카오프렌즈 키링 춘식이",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFtsOmkBU"
         },
         {
           rank: 3,
@@ -703,7 +703,7 @@ window.TEMFIND_DATA = {
           pros: ["1만 원 이하", "인형 키링 타입", "벨리곰 콜라보"],
           cons: ["재고가 적음", "부피가 있어 가방에 부담", "시즌 한정"],
           coupangQuery: "벨리곰 위글위글 인형 키링",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFuFlT2D6"
         }
       ],
       sources: [
@@ -750,7 +750,7 @@ window.TEMFIND_DATA = {
           pros: ["정가 130,000원 → 64,000원", "1,700W·420g 경량", "리뷰 8,600건 이상"],
           cons: ["컬링 기능 없음", "에어랩 대비 스타일링 자유도 낮음", "색상 선택 적음"],
           coupangQuery: "JMW M5001A PLUS PRO 드라이기",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFv1TolfE"
         },
         {
           rank: 2,
@@ -765,7 +765,7 @@ window.TEMFIND_DATA = {
           pros: ["배럴 2종 포함", "에어랩의 1/3 가격", "국내 A/S"],
           cons: ["에어랩 대비 툴 수 적음", "후기 표본 적음", "본체 282g으로 다소 무거움"],
           coupangQuery: "유닉스 에어샷 랩모션 스타일러 UN-W3971",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFw5MSUoe"
         },
         {
           rank: 3,
@@ -780,7 +780,7 @@ window.TEMFIND_DATA = {
           pros: ["정가 87.9만 원 → 61만 원대", "다이슨 정품 A/S", "코안다2x 배럴 2종"],
           cons: ["i.d. curl 모드 없음", "색상별 가격 차가 큼", "무게 600g"],
           coupangQuery: "다이슨 에어랩 코안다2x 멀티 스타일러",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFyj8HiCa"
         }
       ],
       sources: [
@@ -827,7 +827,7 @@ window.TEMFIND_DATA = {
           pros: ["EMF 인증·과열방지", "1도 단위 온도조절", "드럼세탁 가능"],
           cons: ["한일의료기보다 2만 원 비쌈", "95cm 폭이라 좁은 편", "판매처별 가격 차 큼"],
           coupangQuery: "쿠쿠 DC 카본매트 CHM-CA10S",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFzlOnhRc"
         },
         {
           rank: 2,
@@ -842,7 +842,7 @@ window.TEMFIND_DATA = {
           pros: ["같은 브랜드·같은 규격", "1인용 108,500원", "리뷰 5,000건대"],
           cons: ["27년형보다 두께가 두꺼움", "색상 선택 없음", "퀸 사이즈 재고 없음"],
           coupangQuery: "한일의료기 탄소매트 바람개비 1인용",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFAsLlqy5"
         },
         {
           rank: 3,
@@ -857,7 +857,7 @@ window.TEMFIND_DATA = {
           pros: ["6만 원대 1인용", "27년형 카본 열선", "오늘출발 가능"],
           cons: ["리뷰 표본 적음", "리모컨 기능 단순", "색상 랜덤"],
           coupangQuery: "한일의료기 27년형 카본 전기매트 1인용",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFBAs8Je8"
         }
       ],
       sources: [
@@ -903,7 +903,7 @@ window.TEMFIND_DATA = {
           pros: ["6.7L 대용량·42시간", "통스테인리스 수조", "자동 습도조절"],
           cons: ["본체가 커서 공간 차지", "무게 2.25kg", "세척 부품이 많음"],
           coupangQuery: "쿠쿠 스테인레스 가습기 CH-DS501FW",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFCA0xFKe"
         },
         {
           rank: 2,
@@ -918,7 +918,7 @@ window.TEMFIND_DATA = {
           pros: ["가열식이라 위생적", "스테인리스 수조", "자동세척·살균 기능"],
           cons: ["소음 48dB", "3L로 용량이 작음", "전력 460W"],
           coupangQuery: "오아 플렌티스팀 3L 가열식 가습기",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFDOjOipU"
         },
         {
           rank: 3,
@@ -933,7 +933,7 @@ window.TEMFIND_DATA = {
           pros: ["가열식·6L 대용량", "상부 급수·간편세척", "본체 스테인리스"],
           cons: ["가격 26만 원대", "420W 소비전력", "신제품이라 후기 적음"],
           coupangQuery: "위닉스 6L 가열식 가습기",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFESnczwi"
         }
       ],
       sources: [
@@ -980,7 +980,7 @@ window.TEMFIND_DATA = {
           pros: ["정가보다 3만 원 저렴", "중고 시장이 두터움", "게임 호환성"],
           cons: ["스위치2 전용작 실행 불가", "성능 열세", "신품 재고도 빠듯"],
           coupangQuery: "닌텐도 스위치 OLED 화이트",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFHsCkHcq"
         },
         {
           rank: 2,
@@ -995,7 +995,7 @@ window.TEMFIND_DATA = {
           pros: ["27만 원대 진입", "275g 경량", "색상 선택"],
           cons: ["TV 연결 불가", "조이콘 일체형", "스위치2 전용작 불가"],
           coupangQuery: "닌텐도 스위치 라이트 옐로우",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFIEwImzY"
         },
         {
           rank: 3,
@@ -1010,7 +1010,7 @@ window.TEMFIND_DATA = {
           pros: ["정가 대비 21만 원 절약", "동일 하드웨어", "재고가 비교적 있음"],
           cons: ["국내 A/S 불가", "충전기 규격 차이", "관부가세·배송 변수"],
           coupangQuery: "닌텐도 스위치2 일본판",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFJLuyWYe"
         }
       ],
       sources: [
@@ -1057,7 +1057,7 @@ window.TEMFIND_DATA = {
           pros: ["정가 21.9만 → 16.9만 원", "2년 보증", "판매처 180곳"],
           cons: ["8,000Hz는 별도 동글 필요", "햅틱 클릭 아님", "색상별 가격 차"],
           coupangQuery: "로지텍 G PRO X SUPERLIGHT 2",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFKRrdOnI"
         },
         {
           rank: 2,
@@ -1072,7 +1072,7 @@ window.TEMFIND_DATA = {
           pros: ["10만 원대 후반", "4만 4천 DPI", "2년 보증"],
           cons: ["무게 60g·부피 증가", "초소형 마우스 선호엔 부적합", "재고 편차"],
           coupangQuery: "로지텍 G PRO X SUPERLIGHT 2 DEX",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFLWQdek8"
         },
         {
           rank: 3,
@@ -1087,7 +1087,7 @@ window.TEMFIND_DATA = {
           pros: ["54g으로 가장 가벼움", "13만 원대", "8,000Hz 폴링레이트"],
           cons: ["RGB 없음", "전용 소프트웨어 학습 필요", "A/S 2년"],
           coupangQuery: "레이저 바이퍼 V3 프로 마우스",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFNGEYjQG"
         }
       ],
       sources: [
@@ -1134,7 +1134,7 @@ window.TEMFIND_DATA = {
           pros: ["풀세트(전구+오너먼트+리모컨)", "150cm보다 7만 원 저렴", "리뷰 462건"],
           cons: ["높이가 1m로 작음", "가지 정리 필요", "보관 부피"],
           coupangQuery: "베베데코 100cm 미니트리 풀세트",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFONVnEIK"
         },
         {
           rank: 2,
@@ -1149,7 +1149,7 @@ window.TEMFIND_DATA = {
           pros: ["3만 원대", "리뷰 2,575건", "벽걸이형이라 공간 절약"],
           cons: ["입체감 부족", "벽 고정 필요", "대형 트리 느낌은 아님"],
           coupangQuery: "베베데코 가랜드 트리 풀세트",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFPSN0Q20"
         },
         {
           rank: 3,
@@ -1164,7 +1164,7 @@ window.TEMFIND_DATA = {
           pros: ["1만 원대", "21개 구성", "색상 통일용"],
           cons: ["품절임박 표시", "트리 미포함", "깨짐 주의"],
           coupangQuery: "베베데코 크리스탈 오너먼트 21P",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFRm4n3bo"
         }
       ],
       sources: [
@@ -1211,7 +1211,7 @@ window.TEMFIND_DATA = {
           pros: ["2만 원 이하", "국산 25절 표준 사이즈", "재고 안정적"],
           cons: ["색상 랜덤", "커버 재질이 얇음", "부록 적음"],
           coupangQuery: "양지사 2027 유즈어리25A 다이어리",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFSrFJYaa"
         },
         {
           rank: 2,
@@ -1226,7 +1226,7 @@ window.TEMFIND_DATA = {
           pros: ["38,000원", "미디엄·라지 선택", "국내 브랜드 A/S"],
           cons: ["인기 색 품절", "몰스킨보다 종이 두께 얇음", "부록 구성 단순"],
           coupangQuery: "오롬 2027 위클리 다이어리 클래식",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFTEiXENE"
         },
         {
           rank: 3,
@@ -1241,7 +1241,7 @@ window.TEMFIND_DATA = {
           pros: ["26,800원", "위클리 레이아웃", "디자인 종류"],
           cons: ["리뷰 정보 적음", "커버 소재 호불호", "색상 재고 변동"],
           coupangQuery: "라이브워크 2027 오브젝트 위클리 다이어리",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFUJHfpa8"
         }
       ],
       sources: [
@@ -1288,7 +1288,7 @@ window.TEMFIND_DATA = {
           pros: ["8,700원", "징크 피씨에이 배합", "리뷰 1.8만 건"],
           cons: ["20%보다 함량 낮음", "건조함 호소", "하얗게 비치는 현상"],
           coupangQuery: "디오디너리 나이아신아마이드 징크",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFVUSnqyy"
         },
         {
           rank: 2,
@@ -1303,7 +1303,7 @@ window.TEMFIND_DATA = {
           pros: ["진정 성분 배합", "여드름성 피부 테스트", "흡수 빠름"],
           cons: ["20mL로 용량 적음", "더마팩토리의 3.6배 가격", "레티놀 병용 주의"],
           coupangQuery: "코스알엑스 더 나이아신아마이드 15 세럼",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFW5wWNUa"
         },
         {
           rank: 3,
@@ -1318,7 +1318,7 @@ window.TEMFIND_DATA = {
           pros: ["미백·잡티 복합 설계", "리필 기획", "리뷰 5,105건"],
           cons: ["2만 원대", "단일 성분 집중도는 낮음", "향 호불호"],
           coupangQuery: "비긴스 나이아신아마이드10 흔적세럼",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFYh5U6SW"
         }
       ],
       sources: [
@@ -1365,7 +1365,7 @@ window.TEMFIND_DATA = {
           pros: ["동일 제품", "6만 원대 진입", "다음 날 도착보장"],
           cons: ["mL당 단가가 더 비쌈", "리뷰 수 적음", "재고 변동"],
           coupangQuery: "세포랩 바이오제닉 에센스 100ml",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juFZwquhy0"
         },
         {
           rank: 2,
@@ -1380,7 +1380,7 @@ window.TEMFIND_DATA = {
           pros: ["5,400원", "리뷰 3.5만 건", "올리브영 매장 수령"],
           cons: ["기능이 미백·모공 쪽", "보습감은 약함", "20% 자극 가능성"],
           coupangQuery: "더마팩토리 나이아신아마이드 20% 세럼",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juF0En2EcS"
         },
         {
           rank: 3,
@@ -1395,7 +1395,7 @@ window.TEMFIND_DATA = {
           pros: ["브랜드 인지도", "탄력·주름 목적", "올리브영 상위"],
           cons: ["퍼스트 에센스 아님", "레티놀 자극", "용량 대비 가격"],
           coupangQuery: "아이오페 레티놀 슈퍼바운스 세럼",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juF1OGmrbE"
         }
       ],
       sources: [
@@ -1442,7 +1442,7 @@ window.TEMFIND_DATA = {
           pros: ["2개입 세트", "파우치 포함", "각도 잡기 쉬움"],
           cons: ["5만 원대", "온열 기능 없음", "재고 변동"],
           coupangQuery: "르마하 반지 괄사 2개입",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juF3l0SCSO"
         },
         {
           rank: 2,
@@ -1457,7 +1457,7 @@ window.TEMFIND_DATA = {
           pros: ["리파 정품", "베스트 랭크", "소재 완성도"],
           cons: ["11만 원대", "온열 없음", "가격 대비 체감 논쟁"],
           coupangQuery: "리파 CAXA M1 괄사",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juF4wYs7WK"
         },
         {
           rank: 3,
@@ -1472,7 +1472,7 @@ window.TEMFIND_DATA = {
           pros: ["1만 원 이하", "하트형 그립", "선물용"],
           cons: ["온열 없음", "소재 내구성", "얼굴 곡선 대응 제한"],
           coupangQuery: "쉬즈라인 핑크스톤 하트 괄사",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juF5EKnWfY"
         }
       ],
       sources: [
@@ -1519,7 +1519,7 @@ window.TEMFIND_DATA = {
           pros: ["야채 세트 포함", "오프라인 즉시 구매", "대형마트 품질관리"],
           cons: ["180g 단품은 21,980원", "지점별 재고 차", "손질 여부 선택 불가"],
           coupangQuery: "이마트 꽁치 과메기 야채세트",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juF6HwLsgS"
         },
         {
           rank: 2,
@@ -1534,7 +1534,7 @@ window.TEMFIND_DATA = {
           pros: ["완전손질로 바로 섭취", "산지 직송", "마리당 1,900원"],
           cons: ["배송비 별도", "냉장 수령 필요", "제철 이후 가격 상승"],
           coupangQuery: "죽도시장 꽁치 과메기 완전손질 20마리",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juF7QKyhMW"
         },
         {
           rank: 3,
@@ -1549,7 +1549,7 @@ window.TEMFIND_DATA = {
           pros: ["10마리 소량", "진공포장으로 보관 편함", "5마리 단위도 있음"],
           cons: ["마리당 단가 높음", "배송비 부담", "인기 구성 품절"],
           coupangQuery: "포항 과메기 완전손질 10마리 진공",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juF81njb8m"
         }
       ],
       sources: [
@@ -1596,7 +1596,7 @@ window.TEMFIND_DATA = {
           pros: ["4입 5,180원", "대형마트에서 한 번에", "띠부씰 포함"],
           cons: ["이름 각인 없음", "전단 주기마다 가격 변동", "초코·옥수수 미포함"],
           coupangQuery: "롯데 칸쵸 호빵 4입",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juGanFBC2e"
         },
         {
           rank: 2,
@@ -1611,7 +1611,7 @@ window.TEMFIND_DATA = {
           pros: ["초코맛 4입", "온라인 주문 가능", "이름 각인"],
           cons: ["가격 변동 잦음", "재입고 대기", "배송비 조건"],
           coupangQuery: "롯데 칸쵸 초코 호빵 4입",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juGbzmu4GG"
         },
         {
           rank: 3,
@@ -1626,7 +1626,7 @@ window.TEMFIND_DATA = {
           pros: ["어디서나 구매", "1,500원대", "맛 실패 없음"],
           cons: ["칸쵸 콜라보 아님", "이름찾기 재미 없음", "4입 묶음이 일반적"],
           coupangQuery: "삼립 단팥호빵",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juGcySUIBE"
         }
       ],
       sources: [
@@ -1673,7 +1673,7 @@ window.TEMFIND_DATA = {
           pros: ["3개월분 15,900원", "식물성 캡슐", "로켓배송"],
           cons: ["함량이 직구 제품보다 낮음", "브랜드 인지도", "캡슐 크기"],
           coupangQuery: "식물성 알티지 rTG 오메가3 90캡슐",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juGeTC3xa8"
         },
         {
           rank: 2,
@@ -1688,7 +1688,7 @@ window.TEMFIND_DATA = {
           pros: ["2개월분 19,800원", "1일 1캡슐", "rTG 표기"],
           cons: ["EPA·DHA 세부 함량 확인 필요", "재고 변동", "배송비 조건"],
           coupangQuery: "오메가3 rTG 700mg 60정",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juGfY7rnNY"
         },
         {
           rank: 3,
@@ -1703,7 +1703,7 @@ window.TEMFIND_DATA = {
           pros: ["노르딕네추럴스 정품", "비타민D 포함", "국내 배송"],
           cons: ["4만 원대", "임산부 특화 구성", "직구보다 비쌈"],
           coupangQuery: "노르딕내추럴스 임산부 DHA 오메가3",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juGhddmeKi"
         }
       ],
       sources: [
@@ -1749,7 +1749,7 @@ window.TEMFIND_DATA = {
           pros: ["1일 121원", "리뷰 1.5만 건", "로켓배송"],
           cons: ["1알 400mg으로 상한 초과", "정제가 큰 편", "위장 불편 호소"],
           coupangQuery: "뉴트리디데이 프리미엄 마그네슘 400",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juGjcthj9E"
         },
         {
           rank: 2,
@@ -1764,7 +1764,7 @@ window.TEMFIND_DATA = {
           pros: ["상한 이내 330mg", "국내 제조", "가격 안정"],
           cons: ["1일 140원", "부형제 함량", "캡슐 아닌 정제"],
           coupangQuery: "종근당 마그네슘 플러스",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juGkEPfxsG"
         },
         {
           rank: 3,
@@ -1779,7 +1779,7 @@ window.TEMFIND_DATA = {
           pros: ["리뷰 4.6만 건", "284mg으로 무난", "정식 수입"],
           cons: ["1일 187원", "다이소의 5.6배 가격", "캡슐 크기"],
           coupangQuery: "세노비스 마그네슘",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juGl1ueetw"
         }
       ],
       sources: [
@@ -1826,7 +1826,7 @@ window.TEMFIND_DATA = {
           pros: ["1만 3천원대", "같은 브랜드 균주", "리뷰 2.4만 건"],
           cons: ["60포로 양이 적음", "1일 2포", "다이어트 특화라 일반 장건강과 다름"],
           coupangQuery: "락토핏 다이어트 유산균 60포",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juGm5XE16G"
         },
         {
           rank: 2,
@@ -1841,7 +1841,7 @@ window.TEMFIND_DATA = {
           pros: ["250억 CFU 표기", "식물성 캡슐", "47% 할인"],
           cons: ["2만 8천원대", "캡슐 삼키기 부담", "냉장 보관 권장"],
           coupangQuery: "나우푸드 프로바이오틱-10 250억",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juGoCpxLvE"
         },
         {
           rank: 3,
@@ -1856,7 +1856,7 @@ window.TEMFIND_DATA = {
           pros: ["리뷰 5.2만 건", "300g 대용량", "가족용"],
           cons: ["분말이라 휴대 불편", "균수 표기 확인 필요", "개봉 후 냉장"],
           coupangQuery: "비타할로 온가족 생 유산균 300g",
-          affiliateUrl: ""
+          affiliateUrl: "https://link.coupang.com/a/juGqRBUHgO"
         }
       ],
       sources: [
