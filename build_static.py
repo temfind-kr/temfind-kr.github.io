@@ -523,7 +523,7 @@ def item_page(p, idx):
 
     <section class="item-sec" id="alternatives">
       <h2><span class="n">04</span>대신 살 수 있는 제품 3가지</h2>
-      <p>아래 가격은 {UPDATED} 조사 시점의 쿠팡 판매가 기준입니다. 쿠폰·카드 할인에 따라 결제 금액은 달라질 수 있습니다.</p>
+      <p>아래 가격은 {UPDATED} 조사 시점의 판매처 표기 가격이며, 각 대체품에 가격 출처를 함께 적었습니다. 쿠폰·카드 할인에 따라 결제 금액은 달라질 수 있습니다.</p>
       {''.join(alts)}
     </section>
 
