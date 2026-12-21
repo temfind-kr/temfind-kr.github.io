@@ -7,7 +7,7 @@
    ========================================================= */
 
 window.TEMFIND_DATA = {
-  updatedAt: "2026-12-20",
+  updatedAt: "2026-12-21",
   disclosure:
     "이 페이지에는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받는 링크가 포함될 수 있습니다.",
   categories: [
@@ -21,7 +21,7 @@ window.TEMFIND_DATA = {
     { id: "character", label: "캐릭터·굿즈" },
     { id: "health", label: "건강·영양제" }
   ],
-  trending: ["엑스박스 시리즈 X", "메디킨 트리플 콤보", "로이드 어썸 오벌 시계", "아크테릭스 포스투어", "포켓몬 카드 30주년", "PS5 프로", "에어랩", "가열식 가습기"],
+  trending: ["낫싱 이어 노트", "코스 트룰로", "엑스박스 시리즈 X", "메디킨 트리플 콤보", "로이드 어썸 오벌 시계", "아크테릭스 포스투어", "포켓몬 카드 30주년", "PS5 프로"],
   products: [
     /* ---------------------------------------------------------
        1. 다이소 VT 리들샷 100
@@ -2674,6 +2674,181 @@ window.TEMFIND_DATA = {
         { label: "골라포유 · 뷰티 디바이스 추천 6종 가격 (2026-12-19 쿠팡 기준)", url: "https://gola4u.com/beauty-device-recommendation-2026-medicube-dualsonic-madeca/" },
         { label: "글로우픽 · 메디큐브 에이지알 부스터 프로 X2 리뷰 31건 평점 4.3 (2026-12-20)", url: "https://www.glowpick.com/products/187813/reviews" },
         { label: "글로우픽 · LG 프라엘 수퍼폼 써마샷 얼티밋 리뷰 52건 평점 4.77 (2026-12-20)", url: "https://www.glowpick.com/products/183448/reviews" }
+      ]
+    },
+
+    /* ---------------------------------------------------------
+       35. 낫싱 이어 (노트) — AI 녹음 이어폰 (공식 품절 · 재입고 대기)
+       --------------------------------------------------------- */
+    {
+      id: "nothing-ear-note",
+      category: "it",
+      emoji: "🎙️",
+      hue: 8,
+      brand: "낫싱 (Nothing)",
+      name: "낫싱 이어 (노트) AI 녹음 이어폰 (Nothing Ear (note))",
+      keywords: ["낫싱 이어 노트", "Nothing Ear note", "낫싱 AI 이어폰", "뷔 이어폰", "BTS 뷔 낫싱", "AI 녹음 이어폰", "회의 녹음 이어폰", "통화 녹음 이어폰", "품절", "대체품"],
+      status: "soldout",
+      statusLabel: "미국·영국 공식몰 품절 · 재입고 대기",
+      price: "199달러 (약 28만 9천 원)",
+      priceUnit: "미국 199달러(정가 249달러) · 영국 179파운드(정가 229파운드) · 화이트 단일 색상 · Essential 언리미티드 12개월 포함 · 국내 가격 미정 (2026-12-21 확인)",
+      priceCompare: "이어 (3) 국내 정가 249,000원(쿠팡 199,000원) · 1달러 1,319원+부가세 10% 환산 시 약 289,000원 · 미국·영국 공식 스토어 나란히 Sold out · 2026-12-21 확인",
+      oneLine: "뷔가 쓰는 AI 녹음 이어폰. 12월 15일 초대 판매가 시작되자 몇 분 만에 미국·영국 물량이 동났습니다.",
+      soldOutReason:
+        "낫싱은 12월 8일(현지) 이어 (노트)를 발표하고 9일 뷔(BTS)가 등장하는 캠페인을 공개했으며, 12월 15일 오후 4시(그리니치 표준시 · 한국 시간 16일 새벽 1시) 대기 명단에 이메일을 올린 사람에게만 보낸 초대 링크로 판매를 시작했습니다. 판매가 열리자 첫 물량은 몇 분 만에 동났고, 일부 구매자는 장바구니에 담고 결제하는 사이 품절됐다는 반응을 남겼습니다. 12월 20일 기준 미국·영국 낫싱 공식 스토어 모두 구매 버튼이 'Sold out - notify me'(품절 · 재입고 알림)로 바뀌었고 재입고 날짜는 나오지 않았습니다. 낫싱은 공식 SNS에서 추가 물량이 들어올 예정이라며 구매에 실패한 사람에게 순서대로 개별 주문 링크를 보내겠다고 밝혔고, 카를 페이 CEO는 2027년 1월부터 더 많은 지역으로 판매를 넓히겠다고 했습니다.",
+      whyHot:
+        "충전 케이스에 최대 5미터(16피트) 밖 목소리까지 잡는 슈퍼 마이크와 전용 녹음 버튼을 달아 대면 회의·통화를 그대로 녹음하고, 에센셜(Essential) 앱으로 전사·요약·할 일 정리까지 해 주는 AI 이어폰입니다. 앱 요금제는 월 300분(한 시간짜리 회의 다섯 번)까지 무료이고, 출시 기간에는 12개월 언리미티드 구독이 포함된 번들이 199달러(정가 249달러)로 나와 사실상 1년치 구독이 덤이었습니다. 뷔를 글로벌 앰버서더로 발탁한 9월 29일 이후 낫싱의 플래그십 헤드폰 'Headphone (1) Pro'도 15개국에서 품절됐을 만큼 팬덤 수요가 크고, 이어 노트는 화이트 단일 모델로만 나와 선택지가 좁아 재입고마다 몰릴 전망입니다. '낫싱 이어 노트 품절', '낫싱 이어 노트 대체품' 검색도 함께 늘고 있습니다.",
+      caution:
+        "국내 출시 일정과 원화 가격, KC 인증이 아직 나오지 않아 한국에서 사려면 미국·영국 대기 명단에 오른 뒤 배송대행을 거쳐야 하고, 국내 정식 A/S는 기대하기 어렵습니다. 미국 199달러는 면세 한도(200달러)에 걸쳐 있어 현지 판매세에 따라 관부가세가 붙을 수 있고, 12개월 무제한 구독은 해지하지 않으면 유료(연 149.99달러)로 전환됩니다. 첫 후기에서는 전사 정확도가 좋다는 평가와 함께 에센셜 앱이 아직 미완성이라는 지적(Windows 미지원, 전사문 수정·타임스탬프 재생 불가), 기본 설정이 전사 후 원본 녹음을 자동 삭제하는 점, 귀가 큰 사람에게 맞지 않는다는 착용감 지적이 나옵니다. 통화 녹음은 일부 국가에서만 지원되고 상대방에게 녹음 안내음이 나가는 것을 끌 수 없으며, 한국어 전사 품질은 아직 확인된 자료가 없습니다.",
+      alternatives: [
+        {
+          rank: 1,
+          name: "낫싱 이어 Ear (3) 노이즈 캔슬링 블루투스 이어폰",
+          brand: "낫싱 (Nothing)",
+          price: "199,000원",
+          priceBasis: "쿠팡 로켓배송 판매가 · 2026-12-17 기준 (정가 249,000원 · 네이버 공식 브랜드스토어 리뷰 603건 평점 4.85)",
+          similarity: 78,
+          point: "같은 낫싱의 케이스 슈퍼 마이크 이어폰 — 5만 원 싸지만 AI 전사는 낫싱 폰 중심",
+          reviewSummary:
+            "네이버 공식 브랜드스토어 리뷰 603건 평점 4.85로 국내 평가가 안정적입니다. 해외 리뷰(The Verge·SoundGuys)는 음질과 통화 노캔은 좋지만 케이스를 입에 대고 TALK 버튼을 눌러야 하는 슈퍼 마이크 사용감이 불편하고, 영상 녹음에서는 소리가 영상과 어긋나며, 앱별 호환이 갈린다고 짚었습니다. 슈퍼 마이크로 녹음한 음성을 자동으로 받아쓰는 기능은 낫싱 폰 사용자에게만 열려 있습니다.",
+          pros: ["케이스 슈퍼 마이크로 통화·음성 메모 녹음", "국내 정품·KC 인증·A/S 가능", "정가 249,000원 → 쿠팡 199,000원"],
+          cons: ["AI 전사·요약은 낫싱 폰 중심", "케이스를 손으로 들고 녹음해야 함", "영상 녹음 시 음성 지연"],
+          coupangQuery: "낫싱 이어 Ear 3 노이즈 캔슬링",
+          affiliateUrl: ""
+        },
+        {
+          rank: 2,
+          name: "플라우드 노트핀 S 64GB (Plaud NotePin S)",
+          brand: "플라우드 (Plaud)",
+          price: "239,000원",
+          priceBasis: "플라우드 공식판매처 할인가 · 2026-12-18~2027-01-03 (정가 319,000원 · 쿠팡 259,700원 12/18 확인)",
+          similarity: 82,
+          point: "옷깃·목걸이에 달고 3미터까지 녹음하는 AI 전사 전용 기기 — 회의록이 목적이면",
+          reviewSummary:
+            "해외 리뷰(Xataka·MightyGadget)는 2개 MEMS 마이크로 3미터까지 또렷하게 녹음되고, Whisper Large V3 기반 112개 언어 전사 정확도가 95% 안팎이라 평가합니다. 물리 버튼과 녹음 중 하이라이트 기능이 편리하고 요약 템플릿이 많지만, 3미터 밖 큰 회의실에서는 품질이 떨어지고 통화 녹음은 지원하지 않습니다. 국내 사용 후기에서는 10시간이 넘는 긴 녹음이 전사에 실패한 사례도 나왔습니다.",
+          pros: ["클립·목걸이·밴드 착용형 녹음기", "112개 언어 전사·화자 구분·요약", "정가 319,000원 → 239,000원"],
+          cons: ["이어폰 아님(전화 통화 녹음 불가)", "3m 밖 큰 회의실은 약함", "긴 녹음 전사 실패 사례"],
+          coupangQuery: "플라우드 노트핀 S 64GB AI 녹음기",
+          affiliateUrl: ""
+        },
+        {
+          rank: 3,
+          name: "애플 에어팟 프로 3 (AirPods Pro 3 · MFHP4KH/A)",
+          brand: "애플 (Apple)",
+          price: "305,050원",
+          priceBasis: "다나와 최저가 · 2026-12-21 (179몰 · 정가 369,000원 · 애플 공식 스토어 330,250원 · 쿠팡 319,000원)",
+          similarity: 72,
+          point: "아이폰 사용자라면 실시간 번역·심박수·보청기까지 — 다만 회의 전사는 아이폰 메모 앱 몫",
+          reviewSummary:
+            "네이버 애플 공식 브랜드스토어 리뷰 17,725건 평점 4.9. 국내외 리뷰는 노이즈 캔슬링이 프로 2 대비 2배 강해졌고 주변음 허용이 자연스럽다며 음질·노캔·착용감을 호평합니다. 실시간 번역은 iPhone 15 Pro 이상과 Apple Intelligence가 필요하고 지연·주변 소음 간섭이 있어 회의 통역용으로는 아직 부족하며, 통화·회의 전사는 아이폰 통화 녹음·메모 앱 받아쓰기에 기대야 합니다.",
+          pros: ["노캔·음질·주변음 허용 모두 상위", "심박수 측정·IP57 방수·보청기 기능", "정가 369,000원 → 다나와 305,050원"],
+          cons: ["AI 회의록 전사 기능 없음(아이폰 메모 앱)", "실시간 번역은 아이폰·애플 인텔리전스 전용", "가격이 30만 원대"],
+          coupangQuery: "애플 에어팟 프로 3 MFHP4KH/A",
+          affiliateUrl: ""
+        }
+      ],
+      sources: [
+        { label: "스타뉴스 · 방탄소년단 뷔와 함께한 낫싱 신제품, 공개 직후 순식간 '품절 대란' (2026.12.21)", url: "https://www.starnewskorea.com/star/2026/12/21/2026122107025294629" },
+        { label: "디지털데일리 · 케이스가 최대 5m밖 대화까지 녹음…낫싱 199달러 AI 이어폰 '이어 노트' (2026.12.09)", url: "https://www.ddaily.co.kr/page/view/2026120909493644941" },
+        { label: "위키트리 · 나싱 AI 녹음 이어폰, 199달러에 월 300분 무료…구독 요금 (2026.12.09)", url: "https://www.wikitree.co.kr/articles/1181549" },
+        { label: "하입비스트 코리아 · 낫싱 '이어 노트'와 '에센셜' AI 생산성 생태계 공개 (2026.12.10)", url: "https://hypebeast.kr/2026/12/nothing-introduces-ear-note-earbuds-essential-ai-productivity-ecosystem-launch" },
+        { label: "잇걸 IT-GIRL · 낫싱 이어 (노트) 공개, 199달러와 구독 포함 2년·3년 실제 비용 (2026.12.09)", url: "https://it-girl.co.kr/news/nothing-ear-note-ai-earbuds-2026" },
+        { label: "Engadget · Nothing Ear (note) review — Great case, unfinished software (2026.12.14)", url: "https://www.engadget.com/2344950/nothing-ear-note-review/" },
+        { label: "Novaverum · Nothing Ear (note): Price, Release Date and What It Does (2026.12.20 업데이트 · 미국·영국 품절 확인)", url: "https://novaverum.com/blog/nothing-ear-note-price-release-date.html" },
+        { label: "NothingTec · First batch of Nothing Ear (note) sells out in minutes (2026.12.17)", url: "https://nothingtec.com/en/nothing-ear-note-stock-agotado/" },
+        { label: "iDevice · Nothing Ear (note) roadmap — 미국 스토어 Sold out·재입고일 미정 (2026.12.20 확인)", url: "https://idevice.com/earbuds/nothing-ear-note/roadmap" },
+        { label: "네이버 · 낫싱 공식 브랜드스토어 (이어 Ear (3) 199,000원·리뷰 603건 4.85)", url: "https://brand.naver.com/nothing_tech" },
+        { label: "The Verge · Nothing Ear 3 review — work in progress (2025.10.08)", url: "https://www.theverge.com/tech/792839/nothing-ear-3-review-audio-super-mic-price" },
+        { label: "SoundGuys · Nothing Ear (3) review — Great earbuds with a not-so Super Mic (2026.03.24)", url: "https://www.soundguys.com/nothing-ear-3-review-144486/" },
+        { label: "플라우드 공식판매처 · 플라우드 노트핀 S 64GB 239,000원 (정가 319,000원 · 2026-12-18~2027-01-03)", url: "https://plaud.kr/product/%ED%94%8C%EB%9D%BC%EC%9A%B0%EB%93%9C-%EB%85%B8%ED%8A%B8%ED%95%80-s-64gb/71/" },
+        { label: "서울신문 · [써보니] AI 녹음기 '플라우드' 성능은 (2026.11.02)", url: "https://www.seoul.co.kr/news/economy/industry/2026/11/02/20261102500271" },
+        { label: "다나와 · APPLE 에어팟 프로3 MFHP4KH/A 최저 305,050원 (2026-12-21)", url: "https://prod.danawa.com/info/?cate=12237349&keyword=%EC%97%90%EC%96%B4%ED%8C%9F&pcode=97405013" },
+        { label: "바라두르 · 애플 공식 브랜드스토어 에어팟 프로 3 330,250원·리뷰 17,725건 4.9 (2026-12-21)", url: "https://baradur.app/product/89926025012/%EC%95%A0%ED%94%8C-%EC%97%90%EC%96%B4%ED%8C%9F-%ED%94%84%EB%A1%9C-3-%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4-%EB%AC%B4%EC%84%A0-%EC%9D%B4%EC%96%B4%ED%8F%B0?platform=naver" }
+      ]
+    },
+
+    /* ---------------------------------------------------------
+       36. 코스 트룰로 오버사이즈 플랩백 레더 블랙 (공식 품절 · 크림 +42%)
+       --------------------------------------------------------- */
+    {
+      id: "cos-trullo-oversized-flap",
+      category: "fashion",
+      emoji: "👜",
+      hue: 28,
+      brand: "COS (코스)",
+      name: "코스 트룰로 오버사이즈 플랩백 레더 블랙 (COS Trullo Oversized Flap Bag)",
+      keywords: ["코스 트룰로", "트룰로 오버사이즈", "COS 트룰로백", "코스 가방", "트룰로 플랩백", "오버사이즈 플랩백", "가죽 숄더백", "보부상 가방", "품절", "대체품"],
+      status: "soldout",
+      statusLabel: "공식몰 품절 · 크림 +42%",
+      price: "449,000원",
+      priceUnit: "COS 국내 공식 정가 · 레더 블랙 · 32×45×18cm · 소가죽 100% / 스웨이드 안감 · 2026-12-21 확인",
+      priceCompare: "크림 639,000원(발매가 대비 +42.3% · 최근 거래 640,000원 12/18 · 거래 267) · 크로켓 648,270원 · COS 공식(SSF SHOP) 품절 · 2026-12-21 확인",
+      oneLine: "발렌시아가를 닮은 45cm 빅 플랩백. 정가 44만 9천 원인데 크림에서는 63만 9천 원입니다.",
+      soldOutReason:
+        "COS 국내 공식 판매처(SSF SHOP)에서 트룰로 오버사이즈 플랩 백 레더 블랙은 정가 449,000원에 품절로 표시되고, 같은 라인의 기본 플랩 백(359,000원)과 미니 플랩 백(259,000원)도 나란히 품절입니다. 8월 출시 뒤 입고되면 빠르게 동나고 품절되면 상품 페이지가 사라지는 일이 반복됐으며, 12월 들어서는 크림 시세가 발매가보다 40% 넘게 뛰었습니다. 12월 21일 기준 크림 표시가는 639,000원(발매가 대비 +42.3%)이고 최근 거래는 12월 18일 640,000원, 누적 거래 267건·관심 1,814명으로 급상승 가방 16위에 머물러 있습니다. 다만 12월 19일 이후 새 체결이 없어 높은 호가가 실제 거래로 이어지는지는 지켜봐야 합니다.",
+      whyHot:
+        "소가죽 100%에 스웨이드 안감, 둥근 플랩과 메탈 클래스프 하나만 남긴 미니멀한 디자인이 발렌시아가 대형 플랩백을 닮았다는 평을 받으며 인스타그램·블로그에서 '코스 트룰로백'으로 화제가 됐습니다. 너비 45cm·높이 32cm·깊이 18cm로 16인치 노트북과 1박 여행 짐까지 들어가 보부상·출퇴근 가방으로 쓰기 좋고, 탑핸들과 탈부착 크로스 스트랩이 함께 오며 가방 안을 통과하는 스트랩 구조라 외부 연결 고리가 보이지 않습니다. 20만 원대 미니·크로스바디부터 45만 원대 오버사이즈까지 라인 전체가 품절과 재입고를 반복해 '코스 트룰로 품절 대체품', '코스 트룰로 저렴이' 검색이 꾸준합니다.",
+      caution:
+        "크림 639,000원은 정가 449,000원보다 19만 원 비싼 웃돈이라 공식몰 재입고를 기다리거나 정가에 가까운 대안을 비교하는 편이 낫습니다. 지퍼·자석 잠금이 없어 짐이 한쪽으로 쏠리면 가방이 기울고, 후기에는 가죽 냄새·주름·검수 중 스크래치·어깨끈이 얇아 무거우면 아프다는 지적이 있습니다. 소가죽 특성상 밝은 옷에 이염될 수 있고, 키 160cm 전후에는 45cm 폭이 상체를 가릴 수 있어 매장에서 직접 들어 보거나 반품 조건을 확인하세요.",
+      alternatives: [
+        {
+          rank: 1,
+          name: "Wide Flap Shoulder Bag_Black (와이드 플랩 숄더백)",
+          brand: "108파운드 (108POUND)",
+          price: "230,090원",
+          priceBasis: "29CM 판매가 · 2026-12-21 확인 (정가 346,000원 대비 34% · 리뷰 1건 · 배송비 3,000원, 5만 원 이상 무료)",
+          similarity: 84,
+          point: "43cm 이탈리아 엠보 소가죽 빅 플랩백 — 크기와 플랩 구조가 가장 가까운 대안",
+          reviewSummary:
+            "29CM 리뷰 1건(2026.9.26)으로 \"출퇴근 가방으로 아주 잘 들고 다닌다\", \"크기가 정말 크고 많이 들어간다\"고 하면서도 \"많이 넣으면 어깨가 아프다\"고 적었습니다. 상품 안내로는 이탈리아 아르치냐노 지역 Fonpelli 엠보 소가죽을 써서 스크래치에 강하고, 스트랩 길이를 조절해 숄더·크로스로 멜 수 있으며 노트북 수납이 가능합니다.",
+          pros: ["정가 346,000원 → 230,090원", "소가죽 100%·가로 43cm로 크기 유사", "숄더·크로스 겸용 조절 스트랩"],
+          cons: ["리뷰 1건으로 표본이 적음", "가방이 무거워 어깨가 아프다는 후기", "배송비 3,000원(5만 원 이상 무료)"],
+          coupangQuery: "108파운드 Wide Flap Shoulder Bag",
+          affiliateUrl: ""
+        },
+        {
+          rank: 2,
+          name: "PANIER FLAP BAG (SOFT BLACK · 파니에 플랩백)",
+          brand: "아뜰리에 드 루멘 (ATELIER DE LUMEN)",
+          price: "219,200원",
+          priceBasis: "29CM 판매가 · 2026-12-21 확인 (정가 288,000원 대비 24% · 리뷰 25건 · 무료배송)",
+          similarity: 78,
+          point: "미니멀 플랩 숄더백을 21만 원대에 — 리뷰 25건으로 검증된 선택",
+          reviewSummary:
+            "29CM 리뷰 25건. \"크기도 적당하고 많이 들어가서 좋다\", \"가죽이 부드럽고 마감이 깔끔하다\"는 평이 대부분이고, 아이패드·14인치 노트북·A4 서류가 들어간다는 후기가 있습니다. 다만 가방이 생각보다 무겁고 박음질이 한 곳 삐뚤었다는 지적과, 15인치 노트북은 안 들어간다는 언급이 있습니다.",
+          pros: ["정가 288,000원 → 219,200원", "리뷰 25건·평가 안정적", "아이패드·14인치 노트북 수납"],
+          cons: ["45cm 오버사이즈보다 작음", "무겁다는 후기", "제주·도서산간 추가 배송비"],
+          coupangQuery: "아뜰리에 드 루멘 PANIER FLAP BAG",
+          affiliateUrl: ""
+        },
+        {
+          rank: 3,
+          name: "윌로 플랩백 Black (Willo Flap Bag)",
+          brand: "플로르 (FLOR)",
+          price: "233,600원",
+          priceBasis: "29CM 판매가 · 2026-12-21 확인 (정가 288,000원 대비 19% · 리뷰 12건 · 배송비 2,500원, 5만 원 이상 무료)",
+          similarity: 76,
+          point: "이탈리아 소가죽 슬라우치 플랩백 — 자연스럽게 떨어지는 실루엣",
+          reviewSummary:
+            "29CM 리뷰 12건. \"가죽 질이 좋고 심플하다\", \"보부상에게 크기가 딱 좋다\"는 평과 함께 \"가죽 냄새가 난다\", \"한쪽 끈만 들면 입구가 벌어져 물건이 쏟아진다\", \"접는 부분에 주름이 간다\"는 단점이 나옵니다. W38×H21×D10cm·750g로 오버사이즈보다 한 단계 작고, 지퍼나 잠금장치가 없는 구조입니다.",
+          pros: ["정가 288,000원 → 233,600원", "이탈리아 수입 소가죽 100%", "리뷰 12건으로 표본 확보"],
+          cons: ["잠금장치 없어 물건 쏟아짐", "가죽 냄새·주름 지적", "W38cm로 COS보다 작음"],
+          coupangQuery: "플로르 윌로 플랩백 Willo Flap Bag",
+          affiliateUrl: ""
+        }
+      ],
+      sources: [
+        { label: "SSF SHOP · COS [공식] TRULLO 오버사이즈 플랩 백 - 레더 블랙 449,000원 품절 (2026-12-21)", url: "https://www.ssfshop.com/COS/GRKL26120705390/good" },
+        { label: "SSF SHOP · COS 가방 목록 (트룰로 플랩백·미니·오버사이즈 품절 표시)", url: "https://www.ssfshop.com/COS/bags/list?brandShopNo=BDMA39A28&brndShopId=RTOSC&dspCtgryNo=SFMA41A52" },
+        { label: "KREAM · 코스 트룰로 오버사이즈 플랩백 레더 블랙 639,000원·리뷰 21·거래 267 (2026-12-21)", url: "https://kream.co.kr/products/1077677" },
+        { label: "KREAM · 코스 트룰로 오버사이즈 플랩백 레더 블랙 리뷰 4.3 (2026-12-21)", url: "https://kream.co.kr/products/1077677/reviews" },
+        { label: "포그라운드 품절 레이더 · 2026-12-21 (크림 표시가 639,000원 +42.3%·거래 267·급상승 가방 16위)", url: "https://foreground.day/t/sellout-radar/2026-12-21" },
+        { label: "크로켓 · 코스 트룰로 오버사이즈 플랩백 레더 블랙 648,270원 (2026-12-21)", url: "https://web.croket.co.kr/seller/product/6ab1b9e0cb3ace62364be52c" },
+        { label: "Open Devices · 코스 트룰로백 사이즈 실측 비교와 수납력·가격 정리", url: "https://open-devices.com/%ec%bd%94%ec%8a%a4-%ed%8a%b8%eb%a3%b0%eb%a1%9c%eb%b0%b1-%ec%82%ac%ec%9d%b4%ec%a6%88-%ec%8b%a4%ec%b8%a1-%eb%b9%84%ea%b5%90%ec%99%80-%ec%88%98%eb%82%a9%eb%a0%a5-%eb%b0%8f-%ea%b0%80%ea%b2%a9-%ec%a0%95/" },
+        { label: "언니의파우치 · 코스 트룰로백 품절대란 신상백 총정리 (2026.09.11)", url: "https://unpa.me/community/fashion/135420622" },
+        { label: "29CM · 108파운드 Wide Flap Shoulder Bag_Black 230,090원 (2026-12-21)", url: "https://www.29cm.co.kr/products/3820949" },
+        { label: "29CM · 아뜰리에 드 루멘 PANIER FLAP BAG (SOFT BLACK) 219,200원·리뷰 25 (2026-12-21)", url: "https://www.29cm.co.kr/products/3424023" },
+        { label: "29CM · 플로르 윌로 플랩백 Willo Flap Bag Black 233,600원·리뷰 12 (2026-12-21)", url: "https://www.29cm.co.kr/products/4176081" }
       ]
     }
   ]
