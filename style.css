@@ -87,21 +87,24 @@ img,svg{display:block;max-width:100%}
   .cat-subsidy{margin-left:8px}
 }
 
-/* ---------- 실시간 속보 티커 (블랙 리본 · 양끝 화이트 그라데이션) ---------- */
-.tf-ticker{--tf-fade:clamp(48px,12vw,140px);background:linear-gradient(to right,#FFFFFF 0%,#111827 12%,#111827 88%,#FFFFFF 100%);background:linear-gradient(to right,#FFFFFF 0,#111827 var(--tf-fade),#111827 calc(100% - var(--tf-fade)),#FFFFFF 100%);color:#F9FAFB;border:0;overflow:hidden;white-space:nowrap}
-.tf-ticker-in{display:flex;align-items:center;gap:14px;height:38px;overflow:hidden;white-space:nowrap;width:100%;max-width:none;margin:0;padding-left:max(calc(var(--tf-fade) + 14px),24px,calc((100vw - 1180px) / 2));padding-right:max(calc(var(--tf-fade) + 14px),24px,calc((100vw - 1180px) / 2))}
-.tf-ticker-label{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#F87171;background:none;padding:3px 12px 3px 0;border-right:1px solid rgba(255,255,255,.22);line-height:1.3;white-space:nowrap}
-.tf-ticker-dot{width:5px;height:5px;border-radius:50%;background:#EF4444;box-shadow:0 0 0 3px rgba(239,68,68,.25);animation:tfPulse 2.2s ease-in-out infinite}
+/* ---------- 실시간 속보 티커 (화이트 미니멀) ---------- */
+.tf-ticker{background:#FFFFFF;color:#374151;border-top:1px solid #E5E7EB;border-bottom:1px solid #E5E7EB;overflow:hidden;white-space:nowrap}
+.tf-ticker-in{display:flex;align-items:center;gap:14px;height:38px;overflow:hidden;white-space:nowrap}
+.tf-ticker-label{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#DC2626;background:none;padding:3px 12px 3px 0;border-right:1px solid #E5E7EB;line-height:1.3;white-space:nowrap}
+.tf-ticker-dot{width:5px;height:5px;border-radius:50%;background:#DC2626;animation:tfPulse 2.2s ease-in-out infinite}
 @keyframes tfPulse{0%,100%{opacity:1}50%{opacity:.35}}
-.tf-ticker-viewport{position:relative;flex:1;min-width:0;height:38px;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+.tf-ticker-viewport{position:relative;flex:1;min-width:0;height:38px;overflow:hidden;white-space:nowrap}
+.tf-ticker-viewport::before,.tf-ticker-viewport::after{content:"";position:absolute;top:0;bottom:0;width:44px;z-index:2;pointer-events:none}
+.tf-ticker-viewport::before{left:0;background:linear-gradient(to right,#FFFFFF 0%,rgba(255,255,255,0) 100%)}
+.tf-ticker-viewport::after{right:0;background:linear-gradient(to left,#FFFFFF 0%,rgba(255,255,255,0) 100%)}
 .tf-ticker-track{display:flex;align-items:center;height:38px;width:max-content;white-space:nowrap;animation:tfTicker 58s linear infinite;will-change:transform}
 .tf-ticker:hover .tf-ticker-track,.tf-ticker:focus-within .tf-ticker-track{animation-play-state:paused}
 @keyframes tfTicker{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .tf-ticker-group{display:flex;align-items:center;flex:none;white-space:nowrap}
-.tf-ticker-item{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;color:#E5E7EB;white-space:nowrap;padding:0 16px;letter-spacing:-.01em;line-height:38px}
-.tf-ticker-item::before{content:"·";flex:none;color:rgba(255,255,255,.4);font-weight:800;font-size:14px;line-height:1}
-.tf-ticker-item:hover{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.55)}
-@media (max-width:700px){ .tf-ticker{--tf-fade:48px;background:linear-gradient(to right,#FFFFFF 0,#111827 48px,#111827 calc(100% - 48px),#FFFFFF 100%)} .tf-ticker-in{gap:10px;height:34px;padding-left:max(calc(var(--tf-fade) + 10px),16px);padding-right:max(calc(var(--tf-fade) + 10px),16px)} .tf-ticker-viewport,.tf-ticker-track{height:34px} .tf-ticker-item{font-size:11.5px;padding:0 13px;line-height:34px} .tf-ticker-label{padding-right:10px} .tf-ticker-viewport{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)} }
+.tf-ticker-item{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:600;color:#374151;white-space:nowrap;padding:0 16px;letter-spacing:-.01em;line-height:38px}
+.tf-ticker-item::before{content:"·";flex:none;color:#9CA3AF;font-weight:800;font-size:14px;line-height:1}
+.tf-ticker-item:hover{color:#111827;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){ .tf-ticker-in{gap:10px;height:34px} .tf-ticker-viewport,.tf-ticker-track{height:34px} .tf-ticker-item{font-size:11.5px;padding:0 13px;line-height:34px} .tf-ticker-label{padding-right:10px} .tf-ticker-viewport::before,.tf-ticker-viewport::after{width:22px} }
 
 /* ---------- 스크롤 진입 페이드업 (JS가 .reveal-ready를 붙인 경우에만 초기 숨김) ---------- */
 .reveal-ready [data-reveal]{opacity:0;transform:translate3d(0,16px,0);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1);transition-delay:var(--rd,0ms)}
@@ -462,6 +465,7 @@ a:hover .thumb.photo img,a:focus-visible .thumb.photo img{transform:scale(1.04)}
   *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
   .reveal-ready [data-reveal]{opacity:1 !important; transform:none !important}
   .tf-ticker-viewport{overflow-x:auto; -webkit-mask-image:none; mask-image:none}
+  .tf-ticker-viewport::before,.tf-ticker-viewport::after{display:none}
   .tf-ticker-track{width:auto; animation:none !important}
   .tf-ticker-group[aria-hidden="true"]{display:none}
   .news-card:hover,.life-card:hover{transform:none !important}
