@@ -87,6 +87,38 @@ img,svg{display:block;max-width:100%}
   .cat-subsidy{margin-left:8px}
 }
 
+/* ---------- 실시간 속보 티커 ---------- */
+.tf-ticker{background:var(--ink);color:#fff;overflow:hidden}
+.tf-ticker-in{display:flex;align-items:center;gap:14px;height:38px}
+.tf-ticker-label{flex:none;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#fff;background:var(--red);padding:3px 8px;border-radius:2px;line-height:1.3}
+.tf-ticker-dot{width:5px;height:5px;border-radius:50%;background:#fff;animation:tfPulse 2.2s ease-in-out infinite}
+@keyframes tfPulse{0%,100%{opacity:1}50%{opacity:.35}}
+.tf-ticker-viewport{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.tf-ticker-track{display:flex;width:max-content;animation:tfTicker 58s linear infinite;will-change:transform}
+.tf-ticker:hover .tf-ticker-track,.tf-ticker:focus-within .tf-ticker-track{animation-play-state:paused}
+@keyframes tfTicker{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.tf-ticker-group{display:flex;align-items:center;flex:none}
+.tf-ticker-item{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#E5E7EB;white-space:nowrap;padding:0 18px;letter-spacing:-.01em;line-height:38px}
+.tf-ticker-item::before{content:"";width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.42);flex:none}
+.tf-ticker-item:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){ .tf-ticker-in{gap:10px;height:34px} .tf-ticker-item{font-size:11.5px;padding:0 14px;line-height:34px} .tf-ticker-viewport{-webkit-mask-image:none;mask-image:none} }
+
+/* ---------- 스크롤 진입 페이드업 (JS가 .reveal-ready를 붙인 경우에만 초기 숨김) ---------- */
+.reveal-ready [data-reveal]{opacity:0;transform:translate3d(0,16px,0);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1);transition-delay:var(--rd,0ms)}
+.reveal-ready [data-reveal].is-in{opacity:1;transform:translate3d(0,0,0)}
+
+/* ---------- 기사 읽기 진행률 바 ---------- */
+.read-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:100;pointer-events:none;background:transparent}
+.read-progress i{display:block;height:100%;width:100%;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
+
+/* ---------- 화살표·탭 피드백 ---------- */
+.arrow{display:inline-block;transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.feed-chip:active,.sort-btn:active,.cat-subsidy:active{transform:scale(.97)}
+.feed-chip,.sort-btn{transition:background .15s,color .15s,border-color .15s,transform .12s}
+@media (hover:hover){
+  .subsidy-promo:hover .arrow,.life-card:hover .arrow,.alt-cta:hover .arrow,.subsidy-cta-box:hover .arrow,.sec-more:hover .arrow{transform:translateX(3px)}
+}
+
 /* ---------- 광고 슬롯 (채워졌을 때만 표시) ---------- */
 .ad-slot{display:none}
 .ad-slot.is-filled{display:block;margin:18px auto}
@@ -111,8 +143,8 @@ img,svg{display:block;max-width:100%}
 
 /* ---------- 썸네일 공통 ---------- */
 .thumb{position:relative;display:block;overflow:hidden;border-radius:var(--r);background:#F3F4F6}
-.thumb.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
-a:hover .thumb.photo img{transform:scale(1.025)}
+.thumb.photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+a:hover .thumb.photo img,a:focus-visible .thumb.photo img{transform:scale(1.04)}
 .badge{position:absolute;top:14px;left:14px;z-index:2;font-size:11.5px;font-weight:700;letter-spacing:-.01em;padding:5px 9px;line-height:1.3}
 .badge-premium{background:var(--red);color:#fff}
 .badge-save{background:var(--blue);color:#fff}
@@ -173,19 +205,24 @@ a:hover .thumb.photo img{transform:scale(1.025)}
 /* ---------- 지원금 체크기 프로모션 ---------- */
 .promo-sec{padding:26px 0 4px}
 .subsidy-promo{
+  position:relative;overflow:hidden;
   display:flex;align-items:center;justify-content:space-between;gap:24px;
   padding:24px 28px;border:1px solid #DCE7FB;border-left:4px solid var(--blue);
   background:linear-gradient(110deg,#F5F9FF 0%,#FFFFFF 68%);
   transition:border-color .18s, box-shadow .18s;
 }
 .subsidy-promo:hover{border-color:#B9CDF9;border-left-color:var(--blue-dark);box-shadow:0 10px 26px rgba(37,99,235,.08)}
+.subsidy-promo::after{content:"";position:absolute;top:0;left:0;width:38%;height:100%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.78) 50%,rgba(255,255,255,0) 100%);transform:translate3d(-160%,0,0) skewX(-14deg);animation:promoShimmer 5.6s ease-in-out infinite;pointer-events:none;z-index:0}
+.subsidy-promo>.promo-copy,.subsidy-promo>.promo-cta{position:relative;z-index:1}
+@keyframes promoShimmer{0%{transform:translate3d(-160%,0,0) skewX(-14deg)}55%,100%{transform:translate3d(330%,0,0) skewX(-14deg)}}
 .promo-copy{min-width:0}
 .promo-kicker{display:block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--blue)}
 .promo-copy h3{font-size:21px;font-weight:800;letter-spacing:-.035em;line-height:1.35;margin:7px 0 6px;color:var(--ink)}
 .promo-count{display:inline-block;vertical-align:middle;font-size:11.5px;font-weight:700;letter-spacing:0;color:var(--blue);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:3px 9px;margin-left:6px}
 .promo-copy p{font-size:13.5px;line-height:1.65;color:var(--sub);margin:0}
-.promo-cta{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;font-size:14px;font-weight:700;padding:12px 18px;white-space:nowrap;transition:background .15s}
+.promo-cta{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;font-size:14px;font-weight:700;padding:12px 18px;white-space:nowrap;transition:background .15s,transform .15s}
 .subsidy-promo:hover .promo-cta{background:var(--blue-dark)}
+.subsidy-promo:active .promo-cta{transform:scale(.98)}
 @media (max-width:760px){
   .promo-sec{padding:18px 0 2px}
   .subsidy-promo{flex-direction:column;align-items:flex-start;gap:16px;padding:20px 18px}
@@ -196,8 +233,10 @@ a:hover .thumb.photo img{transform:scale(1.025)}
 /* ---------- 생활·돈 뉴스 ---------- */
 .life-sec{padding:28px 0 6px}
 .life-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.life-card{border:1px solid var(--line);background:#fff;transition:border-color .18s, box-shadow .18s}
-.life-card:hover{border-color:#CBD5E1;box-shadow:0 10px 24px rgba(17,24,39,.06)}
+.life-card{border:1px solid var(--line);background:#fff;border-radius:2px;transition:transform .28s cubic-bezier(.22,.61,.36,1),border-color .18s,box-shadow .18s}
+.life-card:hover{border-color:#CBD5E1;box-shadow:0 16px 32px -18px rgba(17,24,39,.18)}
+.life-card:active{transform:scale(.995)}
+@media (hover:hover){ .life-card:hover{transform:translateY(-4px)} }
 .life-card a{display:flex;flex-direction:column;height:100%;padding:20px 20px 15px}
 .life-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px}
 .life-kicker{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--blue)}
@@ -226,8 +265,13 @@ a:hover .thumb.photo img{transform:scale(1.025)}
 .feed-chip:hover{border-color:#9CA3AF;color:var(--ink)}
 .feed-chip.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
 .news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px}
-.news-card{min-width:0}
+.news-card{min-width:0;background:#fff;border-radius:2px;transition:transform .28s cubic-bezier(.22,.61,.36,1),box-shadow .28s ease}
 .news-card-link{display:block}
+@media (hover:hover){
+  .news-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px -18px rgba(17,24,39,.28)}
+  .news-card:hover .news-card-title{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+}
+.news-card:active{transform:translateY(-1px) scale(.995)}
 .news-card .thumb{aspect-ratio:16/10;margin-bottom:13px}
 .news-card-kicker{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:5px}
 .k-cat{color:var(--red);font-weight:700}
@@ -303,8 +347,8 @@ a:hover .thumb.photo img{transform:scale(1.025)}
 
 /* 대체품 비교 리스트 */
 .alt-list{display:flex;flex-direction:column;gap:14px}
-.alt-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;border:1px solid var(--line);padding:18px;background:#fff;align-items:start;transition:border-color .15s}
-.alt-row:hover{border-color:#CBD5E1}
+.alt-row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;border:1px solid var(--line);padding:18px;background:#fff;align-items:start;transition:border-color .18s,box-shadow .18s}
+.alt-row:hover{border-color:#CBD5E1;box-shadow:0 12px 26px -18px rgba(17,24,39,.18)}
 .alt-thumb{width:64px;height:64px;background:linear-gradient(140deg,#F3F4F6,#E5E7EB);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--muted);font-size:10px;letter-spacing:.04em;line-height:1.2}
 .alt-thumb b{font-size:23px;font-weight:800;color:var(--ink);letter-spacing:-.04em}
 .alt-brand{font-size:11.5px;color:var(--muted);font-weight:600}
@@ -326,8 +370,9 @@ a:hover .thumb.photo img{transform:scale(1.025)}
 .alt-pc .cons li::marker{color:var(--red)}
 .alt-basis{font-size:11.5px !important;line-height:1.55 !important;color:var(--muted) !important;margin:6px 0 0 !important}
 .alt-cta-wrap{padding-top:2px}
-.alt-cta{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:11px 15px;white-space:nowrap;transition:background .15s}
+.alt-cta{display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;font-size:13px;font-weight:700;padding:11px 15px;white-space:nowrap;transition:background .15s,transform .15s}
 .alt-cta:hover{background:var(--blue-dark)}
+.alt-cta:active{transform:scale(.97)}
 
 /* 출처·파트너 고지 */
 .src{list-style:none;margin:0;padding:0;font-size:13px}
@@ -415,4 +460,9 @@ a:hover .thumb.photo img{transform:scale(1.025)}
 }
 @media (prefers-reduced-motion: reduce){
   *{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+  .reveal-ready [data-reveal]{opacity:1 !important; transform:none !important}
+  .tf-ticker-viewport{overflow-x:auto; -webkit-mask-image:none; mask-image:none}
+  .tf-ticker-track{width:auto; animation:none !important}
+  .tf-ticker-group[aria-hidden="true"]{display:none}
+  .news-card:hover,.life-card:hover{transform:none !important}
 }

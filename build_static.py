@@ -343,6 +343,7 @@ def page(title, desc, canonical, body, extra_head="", body_class="", keywords=""
 {FONT_LINK}
 <link rel="stylesheet" href="/style.css" />
 {FAVICON}
+<script>if(window.matchMedia&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){{document.documentElement.classList.add("reveal-ready");}}</script>
 <meta property="og:type" content="{og_type}" />
 <meta property="og:site_name" content="TEMFIND" />
 <meta property="og:title" content="{e(title)}" />
@@ -357,8 +358,76 @@ def page(title, desc, canonical, body, extra_head="", body_class="", keywords=""
 <body{(' class="' + body_class + '"') if body_class else ''}>
 <a class="skip" href="#main">본문으로 바로가기</a>
 {body}
+<script>{MOTION_JS}</script>
 </body>
 </html>
+"""
+
+
+MOTION_JS = r"""
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- 스크롤 진입 페이드업 (스태거) ---------- */
+  var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-reveal]"));
+  function finish(el){
+    el.removeAttribute("data-reveal");
+    el.classList.remove("is-in");
+    el.style.removeProperty("--rd");
+  }
+  if(nodes.length){
+    if(reduce || !("IntersectionObserver" in window) || !document.documentElement.classList.contains("reveal-ready")){
+      nodes.forEach(finish);
+    }else{
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var pending = [];
+      nodes.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.top < vh * 0.92 && r.bottom > 0){ finish(el); return; }
+        pending.push(el);
+      });
+      if(pending.length && "IntersectionObserver" in window){
+        var io = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if(!en.isIntersecting) return;
+            var el = en.target;
+            io.unobserve(el);
+            var i = 0, s = el.previousElementSibling;
+            while(s){ if(s.hasAttribute && s.hasAttribute("data-reveal")) i++; s = s.previousElementSibling; }
+            var delay = Math.min(i % 3, 2) * 70;
+            el.style.setProperty("--rd", delay + "ms");
+            el.classList.add("is-in");
+            setTimeout(function(){ if(el.classList.contains("is-in")) finish(el); }, delay + 720);
+          });
+        }, {rootMargin:"0px 0px -6% 0px", threshold:0.05});
+        pending.forEach(function(el){ io.observe(el); });
+      }else{
+        pending.forEach(finish);
+      }
+    }
+  }
+
+  /* ---------- 기사 읽기 진행률 바 ---------- */
+  var bar = document.querySelector(".read-progress i");
+  if(bar){
+    var raf = 0;
+    function upd(){
+      raf = 0;
+      var d = document.documentElement;
+      var max = d.scrollHeight - d.clientHeight;
+      var y = window.pageYOffset || d.scrollTop || 0;
+      var p = max > 0 ? y / max : 0;
+      p = Math.max(0, Math.min(1, p));
+      bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    }
+    function queue(){ if(!raf) raf = window.requestAnimationFrame(upd); }
+    window.addEventListener("scroll", queue, {passive:true});
+    window.addEventListener("resize", queue, {passive:true});
+    window.addEventListener("load", queue);
+    upd();
+  }
+})();
 """
 
 
@@ -402,7 +471,44 @@ def header_html(active="", home=False):
     {''.join(nav)}
   </div>
 </nav>"""
-    return topline + "\n" + mast
+    return topline + "\n" + mast + "\n" + ticker_html()
+
+
+def ticker_items():
+    """속보 티커에 흐를 주요 품절템·생활 뉴스 헤드라인."""
+    items = []
+    for p in list(reversed(PRODUCTS))[:7]:
+        lab = NAV_LABEL.get(CAT_TO_NAV.get(p.get("category", ""), "all"), "")
+        attrs = (
+            f' data-item-id="{e(p["id"])}" data-item-name="{e(p["name"])}"'
+            f' data-item-cat="{e(lab)}"'
+        )
+        items.append((f"/item/{e(p['id'])}/", card_headline(p), attrs))
+    for a in LIFE[:3]:
+        attrs = f' data-life-slug="{e(a["slug"])}"'
+        items.append((f"/item/{e(a['slug'])}/", a["cardTitle"], attrs))
+    return items
+
+
+def ticker_html():
+    items = ticker_items()
+    links = "".join(
+        f'<a class="tf-ticker-item" href="{href}"{attrs}>{e(text)}</a>'
+        for href, text, attrs in items
+    )
+    links_dup = "".join(
+        f'<a class="tf-ticker-item" href="{href}" tabindex="-1"{attrs}>{e(text)}</a>'
+        for href, text, attrs in items
+    )
+    return (
+        '<div class="tf-ticker" aria-label="실시간 속보">'
+        '<div class="wrap tf-ticker-in">'
+        '<span class="tf-ticker-label"><i class="tf-ticker-dot" aria-hidden="true"></i>속보</span>'
+        '<div class="tf-ticker-viewport">'
+        f'<div class="tf-ticker-track"><div class="tf-ticker-group">{links}</div>'
+        f'<div class="tf-ticker-group" aria-hidden="true">{links_dup}</div></div>'
+        "</div></div></div>"
+    )
 
 
 FOOTER = f"""<footer class="site-foot">
@@ -532,7 +638,7 @@ def news_card(p, newest_order):
     return (
         f'<article class="news-card" data-id="{e(p["id"])}" data-cat="{cat}" data-urgent="{urgent}" '
         f'data-price="{low}" data-premium="{prem}" data-savings="{sav}" data-order="{newest_order}" '
-        f'data-search="{e(search)}">'
+        f'data-search="{e(search)}" data-reveal>'
         f'<a class="news-card-link" href="/item/{e(p["id"])}/" data-item-id="{e(p["id"])}" '
         f'data-item-name="{e(p["name"])}" data-item-cat="{e(nav_label)}">'
         f'{thumb_html(p, len(PRODUCTS) - newest_order - 1)}'
@@ -576,7 +682,7 @@ def lead_markup(lead, ranking):
     <span class="sec-date">{e(date_dot(UPDATED))} {e(date_kr(UPDATED).split(" ")[-1])}</span>
   </div>
   <div class="lead-grid">
-    <article class="lead-story">
+    <article class="lead-story" data-reveal>
       <a href="/item/{e(lead["id"])}/" class="lead-link" data-item-id="{e(lead["id"])}" data-item-name="{e(lead["name"])}" data-item-cat="{e(lead_cat)}">
         <div class="lead-thumb-wrap">
           {thumb_html(lead, len(PRODUCTS) - 1, "hero")}
@@ -586,7 +692,7 @@ def lead_markup(lead, ranking):
         <div class="lead-meta"><span>{e(lead_cat)}</span><span class="meta-sep">|</span><span>{e(date_dot(UPDATED))} 09:00</span><span class="meta-sep">|</span><span>대체품 최저 {won(low)}원</span></div>
       </a>
     </article>
-    <aside class="rank-box" aria-label="많이 본 품절 뉴스">
+    <aside class="rank-box" aria-label="많이 본 품절 뉴스" data-reveal>
       <h3 class="rank-head">많이 본 품절 뉴스</h3>
       <ol class="rank-list">{''.join(rank_rows)}</ol>
     </aside>
@@ -595,14 +701,14 @@ def lead_markup(lead, ranking):
 
 
 def subsidy_promo():
-    return """<section class="wrap promo-sec" aria-label="지원금 체크기">
+    return """<section class="wrap promo-sec" aria-label="지원금 체크기" data-reveal>
   <a class="subsidy-promo" href="/subsidy/" data-subsidy-cta="banner">
     <div class="promo-copy">
       <span class="promo-kicker">지원금·환급금 10초 체크</span>
       <h3>재미로 눌러보는 내 지원금·환급금 10초 체크 <span class="promo-count">18개 제도</span></h3>
       <p>나이·지역·상태·관심사 4가지만 고르면 2026년 실제 시행 중인 지원금과 공식 신청 링크를 바로 모아드립니다.</p>
     </div>
-    <span class="promo-cta">내 지원금 확인하기 <span aria-hidden="true">→</span></span>
+    <span class="promo-cta">내 지원금 확인하기 <span class="arrow" aria-hidden="true">→</span></span>
   </a>
 </section>"""
 
@@ -611,19 +717,19 @@ def life_cards():
     cards = []
     for a in LIFE:
         cards.append(
-            f'<article class="life-card">'
+            f'<article class="life-card" data-reveal>'
             f'<a href="/item/{e(a["slug"])}/" data-life-slug="{e(a["slug"])}">'
             f'<div class="life-top"><span class="life-kicker">생활·돈 뉴스</span><span class="life-cat">{e(a.get("category", ""))}</span></div>'
             f'<h3>{e(a["cardTitle"])}</h3>'
             f'<p>{e(a["summary"])}</p>'
-            f'<div class="life-foot"><span>{e(date_dot(UPDATED))} · 읽기 {a.get("readMinutes", 3)}분</span><span class="life-go">기사 읽기 →</span></div>'
+            f'<div class="life-foot"><span>{e(date_dot(UPDATED))} · 읽기 {a.get("readMinutes", 3)}분</span><span class="life-go">기사 읽기 <span class="arrow" aria-hidden="true">→</span></span></div>'
             f"</a></article>"
         )
     return f"""<section class="wrap life-sec" id="life-news">
   <div class="sec-head">
     <h2>생활·돈 뉴스</h2>
     <span class="sec-line"></span>
-    <a class="sec-more" href="/subsidy/">내 지원금 10초 체크하기 →</a>
+    <a class="sec-more" href="/subsidy/">내 지원금 10초 체크하기 <span class="arrow" aria-hidden="true">→</span></a>
   </div>
   <div class="life-grid">{''.join(cards)}</div>
 </section>"""
@@ -671,7 +777,7 @@ def alt_index_section():
                 "</li>"
             )
         groups.append(
-            '<article class="alt-group">'
+            '<article class="alt-group" data-reveal>'
             f'<h3><a href="/item/{e(p["id"])}/">{e(p["name"])}</a>'
             f'<span>대체품 {len(p["alternatives"])}</span></h3>'
             f'<p class="alt-group-note">{e(p["oneLine"])}</p>'
@@ -904,7 +1010,7 @@ def sidebar_html(related):
         )
     return f"""<aside class="article-side">
   {ad_slot("side-top", "ad-side")}
-  <div class="side-box">
+  <div class="side-box" data-reveal>
     <h3>함께 보면 좋은 기사</h3>
     <ul class="side-list">{''.join(rows)}</ul>
   </div>
@@ -918,7 +1024,7 @@ def alt_row(p, a, idx, orig):
     sav_html = f'<span class="alt-save">-{sav}% 절약</span>' if sav >= 5 else ""
     pros = "".join(f"<li>{e(x)}</li>" for x in a.get("pros", []))
     cons = "".join(f"<li>{e(x)}</li>" for x in a.get("cons", []))
-    return f"""<article class="alt-row">
+    return f"""<article class="alt-row" data-reveal>
   <div class="alt-thumb" aria-hidden="true"><span>추천</span><b>{a.get("rank", idx + 1)}</b></div>
   <div class="alt-main">
     <div class="alt-brand">{e(a["brand"])}</div>
@@ -937,7 +1043,7 @@ def alt_row(p, a, idx, orig):
     <p class="alt-basis">{e(a.get("priceBasis", ""))}</p>
   </div>
   <div class="alt-cta-wrap">
-    <a class="alt-cta" href="{e(href)}" data-alt="{e(a['brand'] + ' ' + a['name'])}" target="_blank" rel="sponsored nofollow noopener">최저가 보기 <span aria-hidden="true">→</span></a>
+    <a class="alt-cta" href="{e(href)}" data-alt="{e(a['brand'] + ' ' + a['name'])}" target="_blank" rel="sponsored nofollow noopener">최저가 보기 <span class="arrow" aria-hidden="true">→</span></a>
   </div>
 </article>"""
 
@@ -1005,6 +1111,7 @@ def item_page(p, idx):
     credit = credit_caption(p)
 
     body = f"""{header_html(active=nav_cat, home=False)}
+<div class="read-progress" aria-hidden="true"><i></i></div>
 <main id="main" class="article-main">
 <div class="wrap article-grid">
   <article class="article">
@@ -1023,12 +1130,12 @@ def item_page(p, idx):
       <p class="article-fullname">{e(p['brand'])} · {e(p['name'])}</p>
     </header>
     {ad_slot("article-top", "ad-banner")}
-    <figure class="article-figure">
+    <figure class="article-figure" data-reveal>
       {thumb_html(p, idx, "hero")}
       {credit}
     </figure>
     <p class="article-deck">{e(p["oneLine"])}</p>
-    <aside class="key-box" aria-label="핵심 3줄 요약">
+    <aside class="key-box" aria-label="핵심 3줄 요약" data-reveal>
       <h2>핵심 3줄 요약</h2>
       <ul>
         <li>{e(b1)}</li>
@@ -1036,7 +1143,7 @@ def item_page(p, idx):
         <li>{e(b3)}</li>
       </ul>
     </aside>
-    <section class="article-sec" id="why">
+    <section class="article-sec" id="why" data-reveal>
       <h2>왜 품절됐고, 가격은 얼마나 뛰었나</h2>
       {paragraphize(p.get("soldOutReason", ""), 2)}
       <div class="fact-grid">
@@ -1048,21 +1155,21 @@ def item_page(p, idx):
         <div><span>조사 기준일</span><b>{e(UPDATED)}</b></div>
       </div>
     </section>
-    <section class="article-sec" id="why-hot">
+    <section class="article-sec" id="why-hot" data-reveal>
       <h2>이 제품이 인기인 이유</h2>
       {paragraphize(p.get("whyHot", ""), 2)}
     </section>
-    <section class="article-sec" id="caution">
+    <section class="article-sec" id="caution" data-reveal>
       <h2>사기 전에 알아둘 점</h2>
       {paragraphize(p.get("caution", ""), 2)}
     </section>
     {ad_slot("article-mid", "ad-banner")}
-    <section class="article-sec alt-sec" id="alternatives">
+    <section class="article-sec alt-sec" id="alternatives" data-reveal>
       <h2>지금 바로 살 수 있는 대체품 {len(alts)}종 비교</h2>
       <p class="sec-note">아래 가격은 {e(UPDATED)} 조사 시점의 판매처 표기 가격이며, 각 대체품에 가격 출처를 함께 적었습니다. 쿠폰·카드 할인에 따라 결제 금액은 달라질 수 있습니다. ‘유사도’는 성분·사양·용도가 원본과 얼마나 겹치는지를 정리한 편집 점수이며, 제품 성능 등급이 아닙니다.</p>
       <div class="alt-list">{alt_rows}</div>
     </section>
-    <section class="article-sec src-sec" id="sources">
+    <section class="article-sec src-sec" id="sources" data-reveal>
       <h2>이 기사의 출처</h2>
       <ul class="src">{srcs}</ul>
       <p class="item-note">제품 정보와 후기 요약은 위 공개 자료와 판매 페이지의 리뷰를 정리한 것이며, 개인의 사용감과 다를 수 있습니다.</p>
@@ -1120,12 +1227,12 @@ def life_page(a, idx):
     secs = []
     for s in a.get("sections", []):
         paras = "".join(f"<p>{e(x)}</p>" for x in s.get("paragraphs", []))
-        secs.append(f'<section class="article-sec"><h2>{e(s["heading"])}</h2>{paras}</section>')
+        secs.append(f'<section class="article-sec" data-reveal><h2>{e(s["heading"])}</h2>{paras}</section>')
     chk = a.get("checklist")
     chk_html = ""
     if chk:
         items = "".join(f"<li>{e(x)}</li>" for x in chk.get("items", []))
-        chk_html = f'<aside class="check-box"><h2>{e(chk["heading"])}</h2><ul>{items}</ul></aside>'
+        chk_html = f'<aside class="check-box" data-reveal><h2>{e(chk["heading"])}</h2><ul>{items}</ul></aside>'
     keys = "".join(f"<li>{e(x)}</li>" for x in a.get("keyPoints", []))
     srcs = "".join(
         f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener nofollow">{e(s["label"])}</a></li>'
@@ -1147,7 +1254,7 @@ def life_page(a, idx):
         )
     side = f"""<aside class="article-side">
   {ad_slot("side-top", "ad-side")}
-  <div class="side-box">
+  <div class="side-box" data-reveal>
     <h3>함께 보면 좋은 기사</h3>
     <ul class="side-list">{''.join(rel_rows)}</ul>
   </div>
@@ -1180,6 +1287,7 @@ def life_page(a, idx):
     extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
 
     body = f"""{header_html(active="life", home=False)}
+<div class="read-progress" aria-hidden="true"><i></i></div>
 <main id="main" class="article-main">
 <div class="wrap article-grid">
   <article class="article">
@@ -1197,25 +1305,25 @@ def life_page(a, idx):
       </div>
     </header>
     {ad_slot("article-top", "ad-banner")}
-    <div class="life-hero" aria-hidden="true">
+    <div class="life-hero" aria-hidden="true" data-reveal>
       <span class="life-hero-kicker">TEMFIND · 생활·돈 뉴스</span>
       <span class="life-hero-title">{e(a["title"])}</span>
       <span class="life-hero-date">{e(date_dot(UPDATED))}</span>
     </div>
     <p class="article-deck">{e(a["deck"])}</p>
-    <aside class="key-box" aria-label="핵심 요약">
+    <aside class="key-box" aria-label="핵심 요약" data-reveal>
       <h2>핵심 요약</h2>
       <ul>{keys}</ul>
     </aside>
     {''.join(secs)}
     {chk_html}
     {ad_slot("article-mid", "ad-banner")}
-    <a class="subsidy-cta-box" href="/subsidy/" data-subsidy-cta="article">
+    <a class="subsidy-cta-box" href="/subsidy/" data-subsidy-cta="article" data-reveal>
       <span class="subsidy-cta-kicker">내 조건으로 확인해 보세요</span>
-      <strong>내 조건으로 지원금 10초 체크하기 <span aria-hidden="true">→</span></strong>
+      <strong>내 조건으로 지원금 10초 체크하기 <span class="arrow" aria-hidden="true">→</span></strong>
       <span class="subsidy-cta-sub">나이·지역·상태·관심사 4가지만 고르면 18개 제도 중 받을 수 있는 지원금과 공식 신청 링크를 바로 보여드립니다.</span>
     </a>
-    <section class="article-sec src-sec">
+    <section class="article-sec src-sec" data-reveal>
       <h2>이 기사의 출처</h2>
       <ul class="src">{srcs}</ul>
       <p class="item-note">본 기사는 공공기관 공식 안내와 보도 자료를 바탕으로 정리한 정보이며, 신청 전 공식 사이트에서 최신 내용을 확인해 주세요.</p>
@@ -1389,9 +1497,25 @@ def write_items():
     print("기사 페이지", n, "개 생성 (품절템", len(PRODUCTS), "+ 생활·돈 뉴스", len(LIFE), ")")
 
 
+def write_subsidy_ticker():
+    """지원금 체크기 페이지의 속보 티커 마커 영역을 최신 헤드라인으로 갱신."""
+    path = os.path.join(ROOT, "subsidy", "index.html")
+    if not os.path.exists(path):
+        return
+    s = open(path, encoding="utf-8").read()
+    block = "<!-- TF_TICKER:START -->\n" + ticker_html() + "\n<!-- TF_TICKER:END -->"
+    new = re.sub(r"<!-- TF_TICKER:START -->.*?<!-- TF_TICKER:END -->", lambda m: block, s, flags=re.S)
+    if new == s:
+        print("subsidy 티커 변경 없음")
+        return
+    open(path, "w", encoding="utf-8").write(new)
+    print("subsidy 티커 갱신")
+
+
 if __name__ == "__main__":
     build_index()
     write_items()
     write_about()
     write_sitemap()
+    write_subsidy_ticker()
     print("완료")
