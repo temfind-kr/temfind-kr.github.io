@@ -28,7 +28,7 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-SITE = "https://temfind-kr.github.io"
+SITE = "https://temfind.kr"
 INDEX = os.path.join(ROOT, "index.html")
 DATAJS = os.path.join(ROOT, "data.js")
 STYLE = os.path.join(ROOT, "style.css")

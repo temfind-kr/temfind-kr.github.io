@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://temfind-kr.github.io/sitemap.xml
+Sitemap: https://temfind.kr/sitemap.xml
