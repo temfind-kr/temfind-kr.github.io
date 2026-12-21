@@ -1,0 +1,51 @@
+{
+ "ps5-pro": {
+  "file": "ps5-pro.jpg",
+  "alt": "플레이스테이션 5 프로 콘솔",
+  "creator": "BeatEmUps (Wikimedia Commons)",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Video_%C3%BCber_die_PS5_Pro_(BeatEmUps)_(2160p_60fps_VP9-128kbit_AAC)-00.02.23.200.png"
+ },
+ "xbox-series-x": {
+  "file": "xbox-series-x.jpg",
+  "alt": "Xbox Series X 본체와 컨트롤러",
+  "creator": "Der. Bellemer (Wikimedia Commons)",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Xbox_Series_X_mit_Controller_(transparent_background).png",
+  "edited": "배경 합성·리사이즈"
+ },
+ "nintendo-switch2": {
+  "file": "nintendo-switch2.jpg",
+  "alt": "닌텐도 스위치 2 본체를 손에 든 모습",
+  "creator": "matt beat (Wikimedia Commons)",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_2_-_54433004044_(cropped).jpg"
+ },
+ "stanley-quencher": {
+  "file": "stanley-quencher.jpg",
+  "alt": "매장 진열대에 놓인 스탠리 퀜처 H2.0 텀블러",
+  "creator": "PK-WIKI (Wikimedia Commons)",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Stanley_Quencher_H2.0_Tumbler_%E2%80%94Limit_2_per_customer.png"
+ },
+ "dubai-chocolate": {
+  "file": "dubai-chocolate.jpg",
+  "alt": "접시에 담긴 두바이 초콜릿",
+  "creator": "Ionenlaser (Wikimedia Commons)",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dubai_chocolate_on_a_plate_02.jpg"
+ },
+ "gwamegi": {
+  "file": "gwamegi.jpg",
+  "alt": "접시에 담긴 과메기",
+  "creator": "Hyeon-Jeong Suk (Wikimedia Commons)",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gwamegi.jpg"
+ }
+}
