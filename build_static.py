@@ -304,7 +304,7 @@ ADSENSE_HEAD = (
     f'?client={ADSENSE_CLIENT}" crossorigin="anonymous"></script>'
 )
 
-VERIFY_META = """<meta name="naver-site-verification" content="0a268996b7d3f91cf49a1f682e13fd6a2cab12da" />
+VERIFY_META = """<meta name="naver-site-verification" content="85304179c30bab2b1cce715a6bb45de50f83bebd" />
 <meta name="google-site-verification" content="Fbg7QWDLf5PwKbxHwbRx2DEYhrqqvRRJyVBRoK5oJV0" />
 <meta name="google-site-verification" content="7zmpQXLiakbqM7hlTKmXWsVP4hfDoRlXZVJF2B-47mQ" />"""
 
