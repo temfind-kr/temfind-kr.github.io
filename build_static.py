@@ -341,7 +341,7 @@ def page(title, desc, canonical, body, extra_head="", body_class="", keywords=""
 {GA4_HEAD}
 {ADSENSE_HEAD}
 {FONT_LINK}
-<link rel="stylesheet" href="/style.css?v=20261221-anim2" />
+<link rel="stylesheet" href="/style.css?v=20261221-anim4" />
 {FAVICON}
 <script>if(window.matchMedia&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){{document.documentElement.classList.add("reveal-ready");}}</script>
 <meta property="og:type" content="{og_type}" />
@@ -959,7 +959,7 @@ def build_index():
 {alt_index_section()}
 </main>
 {FOOTER}
-<script src="/data.js?v=20261221-anim2"></script>
+<script src="/data.js?v=20261221-anim4"></script>
 <script>{HOME_JS}</script>"""
     out = page(
         "TEMFIND — 품절·리셀·소비 트렌드 리포트",
