@@ -7,7 +7,7 @@ TEMFIND 정적 콘텐츠 빌드 스크립트 (뉴스·매거진 에디토리얼 
 ----------------------
 1. index.html — 뉴스·매거진 메인 (마스트헤드·카테고리 내비·오늘의 주요 기사·많이 본 랭킹·
    지원금 체크기 프로모션·생활·돈 뉴스·최신 품절·대체품 기사 그리드·대체품 전체 목록·푸터)
-2. /item/<id>/index.html — 품절템 기사 36편 + 생활·돈 뉴스 기사 3편
+2. /item/<id>/index.html — 품절템 기사 38편 + 생활·돈 뉴스 기사 4편
    (2단 에디토리얼 레이아웃: 기사 본문 + 함께 보면 좋은 기사·사이드바 광고)
 3. /about/index.html — 서비스 소개·데이터 수집 기준·제휴 안내·개인정보처리방침·사진 출처
 4. sitemap.xml — 메인·소개·지원금 체크기·전체 기사 URL
@@ -959,7 +959,7 @@ def build_index():
 {alt_index_section()}
 </main>
 {FOOTER}
-<script src="/data.js?v=20261221-anim6"></script>
+<script src="/data.js?v=20261222"></script>
 <script>{HOME_JS}</script>"""
     out = page(
         "TEMFIND — 품절·리셀·소비 트렌드 리포트",
