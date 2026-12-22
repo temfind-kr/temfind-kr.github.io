@@ -11,17 +11,20 @@ TEMFIND 정적 콘텐츠 빌드 스크립트 (뉴스·매거진 에디토리얼 
    (2단 에디토리얼 레이아웃: 기사 본문 + 함께 보면 좋은 기사·사이드바 광고)
 3. /about/index.html — 서비스 소개·데이터 수집 기준·제휴 안내·개인정보처리방침·사진 출처
 4. sitemap.xml — 메인·소개·지원금 체크기·전체 기사 URL
+5. rss.xml — 네이버 서치어드바이저 제출용 RSS 2.0 피드 (품절템 38종 + 생활·돈 뉴스 4편)
 
 실행: python3 build_static.py   (작업 폴더 = 이 파일이 있는 곳)
 여러 번 실행해도 같은 결과가 나온다(idempotent).
 """
 
 import datetime
+import email.utils
 import html
 import json
 import os
 import re
 import urllib.parse
+import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://temfind.kr"
@@ -335,6 +338,7 @@ def page(title, desc, canonical, body, extra_head="", body_class="", keywords=""
 <meta name="description" content="{e(desc)}" />
 {kw}<meta name="robots" content="index, follow" />
 <link rel="canonical" href="{canonical}" />
+<link rel="alternate" type="application/rss+xml" title="TEMFIND RSS" href="{SITE}/rss.xml" />
 {VERIFY_META}
 <meta name="google-adsense-account" content="{ADSENSE_CLIENT}" />
 <meta name="theme-color" content="#ffffff" />
@@ -1482,6 +1486,136 @@ def write_sitemap():
     print("sitemap.xml", len(urls), "개 URL")
 
 
+# ---------------------------------------------------------------- rss
+
+RSS_TITLE = "TEMFIND - 품절·리셀·소비 트렌드 리포트"
+RSS_LINK = f"{SITE}/"
+RSS_DESC = (
+    "품절·구하기 힘든 템의 품절 이유와 대체품 3종을 가격·유사도·장단점으로 비교하고, "
+    "지원금·세금·환급금 같은 생활·돈 뉴스를 정리하는 TEMFIND의 최신 기사 피드입니다."
+)
+KST = datetime.timezone(datetime.timedelta(hours=9))
+
+# 이모지(확장 픽토그램·기호·화살표·변형 선택자) 제거용
+EMOJI_RE = re.compile(
+    "[\U0001F000-\U0001FAFF\u2190-\u21FF\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF"
+    "\uFE0E\uFE0F\u200D\u20E3]"
+)
+
+
+def strip_emoji(text):
+    s = EMOJI_RE.sub("", str(text or ""))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def xml_escape(text):
+    return (
+        str(text)
+        .replace("&", "&amp;")
+        .replace("<", "&lt;")
+        .replace(">", "&gt;")
+        .replace('"', "&quot;")
+        .replace("'", "&apos;")
+    )
+
+
+def rfc822(iso_date, hour=9, minute=0):
+    """'YYYY-MM-DD' → RFC 822 형식 (KST +0900). 값이 없거나 잘못되면 UPDATED로 대체."""
+    try:
+        d = datetime.date.fromisoformat(str(iso_date or "")[:10])
+    except Exception:
+        d = datetime.date.fromisoformat(str(UPDATED)[:10])
+    dt = datetime.datetime(d.year, d.month, d.day, hour, minute, tzinfo=KST)
+    return email.utils.format_datetime(dt)
+
+
+def item_date(obj):
+    """항목에 자체 날짜 필드가 있으면 그 날짜, 없으면 안전한 기본 날짜(UPDATED)."""
+    for k in ("datePublished", "publishedAt", "date", "pubDate"):
+        v = obj.get(k) if isinstance(obj, dict) else None
+        if v:
+            try:
+                datetime.date.fromisoformat(str(v)[:10])
+                return str(v)[:10]
+            except Exception:
+                pass
+    return str(UPDATED)[:10]
+
+
+def rss_entries():
+    """생활·돈 뉴스(파일 순서) + 품절템(데이터 배열 역순 = 사이트 '최신순'), 최신순 정렬."""
+    entries = []
+    seq = 0
+    for a in LIFE:
+        entries.append({
+            "title": strip_emoji(a["title"]),
+            "link": f"{SITE}/item/{a['slug']}/",
+            "description": strip_emoji(a.get("summary", "")),
+            "category": strip_emoji(a.get("category") or "생활·돈 뉴스"),
+            "date": item_date(a),
+            "seq": seq,
+        })
+        seq += 1
+    for p in reversed(PRODUCTS):
+        parts = [
+            strip_emoji(p.get("oneLine", "")),
+            strip_emoji(first_sentence(p.get("whyHot", ""), 120)),
+            f"대체품 {len(p.get('alternatives', []))}종의 가격·유사도·장단점을 비교했습니다.",
+        ]
+        entries.append({
+            "title": strip_emoji(headline(p)),
+            "link": f"{SITE}/item/{p['id']}/",
+            "description": " ".join(x for x in parts if x).strip(),
+            "category": strip_emoji(CAT.get(p.get("category"), p.get("category", ""))),
+            "date": item_date(p),
+            "seq": seq,
+        })
+        seq += 1
+    # 최신순: 날짜 내림차순, 같은 날짜면 먼저 넣은 순서 유지
+    entries.sort(key=lambda x: (x["date"], -x["seq"]), reverse=True)
+    return entries
+
+
+def write_rss():
+    entries = rss_entries()
+    items = []
+    for it in entries:
+        items.append(
+            "    <item>\n"
+            f"      <title>{xml_escape(it['title'])}</title>\n"
+            f"      <link>{xml_escape(it['link'])}</link>\n"
+            f'      <guid isPermaLink="true">{xml_escape(it["link"])}</guid>\n'
+            f"      <description>{xml_escape(it['description'])}</description>\n"
+            f"      <category>{xml_escape(it['category'])}</category>\n"
+            f"      <pubDate>{rfc822(it['date'])}</pubDate>\n"
+            "    </item>\n"
+        )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n'
+        "  <channel>\n"
+        f"    <title>{xml_escape(RSS_TITLE)}</title>\n"
+        f"    <link>{xml_escape(RSS_LINK)}</link>\n"
+        f"    <description>{xml_escape(RSS_DESC)}</description>\n"
+        "    <language>ko</language>\n"
+        f"    <lastBuildDate>{rfc822(UPDATED)}</lastBuildDate>\n"
+        + "".join(items)
+        + "  </channel>\n"
+        "</rss>\n"
+    )
+    # UTF-8 XML 파싱 검증
+    root = ET.fromstring(xml)
+    channel = root.find("channel")
+    n = len(channel.findall("item")) if channel is not None else 0
+    if root.tag != "rss" or root.get("version") != "2.0" or n != len(PRODUCTS) + len(LIFE):
+        raise ValueError(f"rss.xml 구조 검증 실패: root={root.tag} items={n}")
+    for it in channel.findall("item"):
+        if EMOJI_RE.search(it.findtext("title") or "") or EMOJI_RE.search(it.findtext("description") or ""):
+            raise ValueError("rss.xml에 이모지가 남아 있음: " + (it.findtext("link") or ""))
+    open(os.path.join(ROOT, "rss.xml"), "w", encoding="utf-8").write(xml)
+    print("rss.xml", n, "개 item")
+
+
 def write_items():
     n = 0
     for idx, p in enumerate(PRODUCTS):
@@ -1517,5 +1651,6 @@ if __name__ == "__main__":
     write_items()
     write_about()
     write_sitemap()
+    write_rss()
     write_subsidy_ticker()
     print("완료")
