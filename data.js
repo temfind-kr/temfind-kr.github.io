@@ -7,7 +7,7 @@
    ========================================================= */
 
 window.TEMFIND_DATA = {
-  updatedAt: "2026-12-28",
+  updatedAt: "2026-12-29",
   disclosure:
     "이 페이지에는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받는 링크가 포함될 수 있습니다.",
   categories: [
@@ -21,7 +21,7 @@ window.TEMFIND_DATA = {
     { id: "character", label: "캐릭터·굿즈" },
     { id: "health", label: "건강·영양제" }
   ],
-  trending: ["구직촉진수당 65만 원", "클라우드몬스터 3 하이퍼", "닥터마틴 1461 슈프림 우븐", "RTX 5090", "스튜디오 톰보이 무스탕", "코비 6 프로트로", "에어 조던 4 빈 23", "에너지바우처 신청 마감"],
+  trending: ["온러닝 클라우드몬스터 3 하이퍼", "마리아 데 라 오르덴 카르노 코트", "키스 × 컬럼비아 부가부 40주년", "인텔리전트 아이웨어", "RTX 5090", "스튜디오 톰보이 무스탕", "PS5 프로", "살로몬 노바 슬레이트 웜 팬츠"],
   products: [
     /* ---------------------------------------------------------
        1. 다이소 VT 리들샷 100
@@ -4957,6 +4957,359 @@ window.TEMFIND_DATA = {
     {
       "label": "플릿러너 · 아식스 메가블라스트 1013A170-101 — 299,000원·230g·스택 46/38mm (2026-12-28 확인)",
       "url": "https://www.fleetrunner.co.kr/goods/goods_view.php?goodsNo=11709"
+    }
+  ]
+},
+{
+  "id": "maria-de-la-orden-carnot-coat",
+  "category": "fashion",
+  "hue": 26,
+  "brand": "마리아 데 라 오르덴 (Maria de la Orden)",
+  "name": "마리아 데 라 오르덴 카르노 코트 – 브라운 울 (Carnot Coat Brown Wool · 케이트 미들턴 크리스마스 코트)",
+  "keywords": [
+    "마리아 데 라 오르덴",
+    "카르노 코트",
+    "케이트 미들턴 코트",
+    "케이트 미들턴 크리스마스 코트",
+    "Carnot Coat",
+    "Maria de la Orden",
+    "프로그 코트",
+    "토글 코트",
+    "브라운 울 코트",
+    "카르노 코트 품절",
+    "카르노 코트 대체품"
+  ],
+  "status": "soldout",
+  "statusLabel": "케이트 미들턴 착용 후 공식몰 6사이즈 전 품절 · 대기 명단",
+  "price": "600달러 (약 87만 원)",
+  "priceUnit": "공식몰 600달러 · 유럽 390유로·영국 395파운드 · 34~44 6개 사이즈 · 울 50%·폴리에스터 35%·폴리아미드 15% · 세르비아 생산 · 2026-12-27 확인",
+  "priceCompare": "유럽 공식몰 390유로(약 63만 원)·영국 395파운드(약 75만 원)로 지역별 가격 차이 · 카멜 벨벳 540달러는 42 사이즈만 남음(12/27) · 국내 정식 판매처 없음 · 해외 배송비·관세 별도",
+  "oneLine": "케이트 미들턴이 크리스마스 아침 예배에서 입은 브라운 울 코트입니다. 12월 26일 공식몰이 품절 대기 명단으로 바뀌었고, 12월 27일에는 6개 사이즈가 모두 팔렸습니다.",
+  "soldOutReason": "마리아 데 라 오르덴 공식몰의 카르노 코트 브라운 울은 2026년 12월 27일 확인 기준 34~44 6개 사이즈가 모두 품절됐고, 상품 페이지는 재입고되는 대로 발송하는 대기 주문만 받고 있습니다. 케이트 미들턴이 12월 25일 영국 샌드링엄의 성탄 예배에 이 코트를 입고 나온 뒤 스페인 엘데바테(12/26)가 홈페이지에서 이미 품절됐고 재입고하겠다고 전했으며, ABC(12/28)는 브라운 울뿐 아니라 블랙·카멜 벨벳 버전까지 모두 품절이라고 보도했습니다. 후왓웨어가 12월 27일 브랜드 공식몰을 직접 확인한 결과 브라운 울은 6개 사이즈 전부 품절이었고 카멜 벨벳(540달러)만 42 사이즈가 남아 있었습니다.",
+  "whyHot": "카르노 코트는 앞섶을 짙은 갈색 프로그 단추 두 개로 여미고 마오 칼라, 큰 패치 포켓, 짙은 갈색 인조 퍼 소매, 뒤 트임을 넣은 롱 스트레이트 코트입니다. 영국 왕세자빈이 크리스마스날 착용한 뒤 프로그 여밈 코트가 2026년 겨울 핫 마이크로 트렌드로 떠올랐고, 후왓웨어·보그 에스파냐·WWD가 12월 25~27일 잇달아 다루면서 검색이 몰렸습니다. 브랜드는 2019년 마리아 데 라 오르덴과 로라 데 라 레벨리에르가 세운 스페인 브랜드로 파리와 마드리드에 매장을 두고 있으며, 390유로라는 낮은 가격대도 품절을 빠르게 만든 요인입니다.",
+  "caution": "겉감은 울 50%·폴리에스터 35%·폴리아미드 15%의 혼방이고 안감은 비스코스, 세탁은 드라이클리닝만 가능하며 세르비아에서 생산합니다. 6개 사이즈가 모두 품절이어서 공식몰 대기 주문을 걸어도 재입고 시점이 보장되지 않고, 같은 코트라도 미국 600달러·유럽 390유로·영국 395파운드로 지역별 가격과 배송·관세가 다릅니다. 국내 정식 판매처가 없어 해외 배송·반품 비용이 크고, 인조 퍼 소매와 밝은 브라운 컬러는 관리에 따라 보풀·오염이 눈에 띌 수 있습니다.",
+  "alternatives": [
+    {
+      "rank": 1,
+      "name": "COS 숄 칼라 더블페이스 울 롱 코트 (1360253001)",
+      "brand": "COS (코스)",
+      "price": "475,000원",
+      "priceBasis": "COS 코리아 공식몰 475,000원(2026-11-13 확인·크로켓 449,000원·트렌비 532,200원) · 겉감 모 60%·리오셀 40% · S 뒷기장 124.5cm · XS~L · 중국 생산",
+      "similarity": 86,
+      "point": "같은 숄 칼라·랩·벨트 롱 코트 — 카르노보다 20만~40만 원 저렴",
+      "reviewSummary": "166cm·55½ 체형이 매장에서 네이비 M을 입어 보고 세 벌 중 하나로 골랐다는 영상 후기와, 157cm 사용자가 '발목까지 오는 랩 코트처럼 감싸고 벨트를 묶으면 따뜻하다'고 적은 커뮤니티 글이 있습니다. 더블페이스 울 특유의 얇고 가벼운 착용감과 보풀이 덜 생기는 점이 장점으로 꼽히지만, '중국 생산에 모 60% 혼방인데 정가 47만 5천 원은 아깝다'는 반응도 있습니다.",
+      "pros": [
+        "숄 칼라·랩·탈부착 벨트로 카르노와 가장 비슷한 실루엣",
+        "모 60%·리오셀 40% 더블페이스, 안감 없이 깔끔",
+        "국내 COS 매장·공식몰에서 입어보고 구매 가능"
+      ],
+      "cons": [
+        "중국 생산·혼방 소재로 정가 가성비 논란",
+        "S 기준 124.5cm 롱 기장 — 157cm도 발목까지",
+        "드라이클리닝만 가능"
+      ],
+      "coupangQuery": "COS 숄 칼라 더블페이스 울 롱 코트",
+      "affiliateUrl": ""
+    },
+    {
+      "rank": 2,
+      "name": "마시모두띠 울 블렌드 하이넥 롱 코트",
+      "brand": "마시모두띠 (Massimo Dutti)",
+      "price": "329,000원",
+      "priceBasis": "무신사 329,000원(정가 341,400원 4% 할인·평점 5.0·리뷰 1개·2026-12-28 확인) · 마시모두띠 공식몰·무신사 · 하이넥(스탠드 칼라) 롱 코트",
+      "similarity": 80,
+      "point": "목을 감싸는 하이넥·미니멀 롱 코트 — 카르노의 마오 칼라와 결이 비슷",
+      "reviewSummary": "무신사 구매 후기 1개가 평점 5.0입니다. 마시모두띠 롱 코트를 입어 본 블로그 후기에서는 '159cm·45kg이 S를 입으면 어깨가 여유 있고 발목 살짝 위까지 떨어져 부담이 적다', '모 70%·폴리에스터 혼방이 부드럽고 형태 유지가 잘된다'는 평가가 있었습니다. 다만 '넉넉하게 나와 한 치수 아래를 고민할 만하고 소매가 짧게 느껴질 수 있다', '리뷰가 적어 실착 정보가 부족하다'는 점은 감안해야 합니다.",
+      "pros": [
+        "하이넥 디자인으로 목을 감싸 보온성을 보완",
+        "329,000원으로 해외 직구·관세 부담 없음",
+        "마시모두띠 국내 매장에서 사이즈 확인 가능"
+      ],
+      "cons": [
+        "후기 표본이 적음(무신사 1개)",
+        "정상가 대비 할인 폭이 작음",
+        "컬러·소재 혼용률은 상품별 확인 필요"
+      ],
+      "coupangQuery": "마시모두띠 울 블렌드 하이넥 롱 코트",
+      "affiliateUrl": ""
+    },
+    {
+      "rank": 3,
+      "name": "무신사 스탠다드 오버사이즈 더블 코트 [카멜]",
+      "brand": "무신사 스탠다드 (MUSINSA STANDARD)",
+      "price": "149,900원",
+      "priceBasis": "무신사 149,900원(아울렛·무신사단독) · 후기 평점 4.8·리뷰 340개(2026-12-28 확인) · 카멜",
+      "similarity": 72,
+      "point": "카멜 더블 롱 코트를 15만 원으로 — 카르노 공식가의 약 6분의 1",
+      "reviewSummary": "무신사 리뷰 340개 평점 4.8입니다. '겨울에 입기에 따뜻하고 마감이 좋다', '로고 없이 깔끔해 어디에나 어울린다'는 후기가 많고, '원단이 탄탄한 대신 무게감이 있어 어깨가 부담된다', '밝은 색은 먼지가 잘 붙는다'는 지적도 있습니다. 오버사이즈 핏이라 평소 사이즈가 여유롭게 맞는다는 평이 많습니다.",
+      "pros": [
+        "149,900원으로 가장 부담 없는 가격",
+        "리뷰 340개·평점 4.8",
+        "국내 당일·익일 배송"
+      ],
+      "cons": [
+        "울 혼방 비율이 낮거나 합성 섬유 비중이 높을 수 있음",
+        "무게감·먼지 부착 지적",
+        "마오 칼라·프로그 여밈은 아님"
+      ],
+      "coupangQuery": "무신사 스탠다드 오버사이즈 더블 코트 카멜",
+      "affiliateUrl": ""
+    }
+  ],
+  "sources": [
+    {
+      "label": "Maria de la Orden 공식몰 · Carnot Coat Brown Wool — 600달러·50% Wool·faux fur cuffs·대기 주문 (2026-12-29 확인)",
+      "url": "https://mariadelaorden.com/en-us/products/carnot-coat-brown-wool"
+    },
+    {
+      "label": "Maria de la Orden 공식몰(스페인) · Carnot Coat Brown Wool — 390유로",
+      "url": "https://mariadelaorden.com/en-es/products/carnot-coat-brown-wool"
+    },
+    {
+      "label": "WWD · Princess of Wales Dons Spanish Label Maria de la Orden for Christmas Day Walk to Church (2026-12-25)",
+      "url": "https://wwd.com/fashion-news/fashion-features/princess-wales-spanish-label-maria-de-la-orden-christmas-1239512164/"
+    },
+    {
+      "label": "Who What Wear · Spotted on Kate Middleton — The Coat Micro-Trend All the Editors and It Girls Are Wearing RN (2026-12-27)",
+      "url": "https://www.whowhatwear.com/fashion/celebrity-style/frog-closure-coat-trend-kate-middleton"
+    },
+    {
+      "label": "No Thoughts, Just Cart · 케이트 미들턴 크리스마스 코트, 품절됐을까? — 브라운 울 6사이즈 전 품절·카멜 벨벳 42 사이즈만 (2026-12-27)",
+      "url": "https://www.nothoughtsjustcart.com/ko/receipts/is-kate-middleton-christmas-coat-sold-out-dec-2026"
+    },
+    {
+      "label": "El Debate · Dónde comprar y por cuánto el abrigo español que Kate Middleton lució el día de Navidad (2026-12-26)",
+      "url": "https://www.eldebate.com/gente/20261226/donde-comprar-cuanto-abrigo-espanol-kate-middleton-lucio-dia-navidad_495385.html"
+    },
+    {
+      "label": "ABC · La diseñadora española detrás del abrigo más comentado de Kate Middleton estas navidades — 390유로·브라운 울·블랙·카멜 벨벳 모두 품절 (2026-12-28)",
+      "url": "https://www.abc.es/estilo/moda/disenadora-espanola-detras-abrigo-comentado-kate-middleton-20261228101955-nt.html"
+    },
+    {
+      "label": "Vogue España · Kate Middleton ha llevado un abrigo made in Spain en el servicio navideño de Sandringham (2026-12-25)",
+      "url": "https://www.vogue.es/articulos/kate-middleton-look-misa-navidad-sandringham-2026"
+    },
+    {
+      "label": "Okdiario · Kate Middleton encuentra en una diseñadora española el abrigo perfecto para Navidad — 390유로·대기 명단 (2026-12-27)",
+      "url": "https://okdiario.com/cool/moda/kate-middleton-encuentra-disenadora-espanola-abrigo-perfecto-navidad-cuesta-390-euros-tiene-lista-espera-21474273"
+    },
+    {
+      "label": "Brit Brief · Princess Kate's £395 Coat Sold Out After Christmas Day Praise (2026-12-26)",
+      "url": "https://britbrief.co.uk/entertainment/royalty/princess-kates-395-coat-sold-out-after-christmas-praise.html"
+    },
+    {
+      "label": "크로켓 · COS 숄 칼라 더블페이스 울 롱 코트 1360253001 — 449,000원·모 60%·리오셀 40%·XS~L (2026-12-29 확인)",
+      "url": "https://web.croket.co.kr/seller/product/6adb1fac9a7accb1bef88dd4"
+    },
+    {
+      "label": "트렌비 · COS 숄 칼라 더블 페이스 울 롱 코트 네이비 1360253001 — 532,200원·S 뒷기장 124.5cm",
+      "url": "https://www.trenbe.com/product/164884601"
+    },
+    {
+      "label": "Zolotube · 롱코트 매장에서 입어보고 고른 3벌 (COS 숄 칼라 더블 페이스드 울 롱 코트 475,000원·네이비 M) (2026-11-13)",
+      "url": "https://zolotube.com/watch?v=MGXl0CIB9bY"
+    },
+    {
+      "label": "더쿠 · 코스 숄 칼라 더블 페이스 울 롱 코트 정가·중국 생산·157cm 착용 후기 (2026-10-05)",
+      "url": "https://theqoo.net/fashion/4365599160"
+    },
+    {
+      "label": "옷장 저장 · 자라·코스 2026 겨울 코트 비교 — 코스 더블페이스 울 숄 칼라 코트 475,000원·모 60%·리오셀 40% (2026-11-19)",
+      "url": "https://closet-save.tistory.com/24"
+    },
+    {
+      "label": "무신사 · 마시모두띠 울 블렌드 하이넥 롱 코트 — 329,000원·평점 5.0·리뷰 1개 (2026-12-28 확인)",
+      "url": "https://www.musinsa.com/products/7159813"
+    },
+    {
+      "label": "무신사 · 무신사 스탠다드 오버사이즈 더블 코트 [카멜] — 149,900원·평점 4.8·리뷰 340개 (2026-12-28 확인)",
+      "url": "https://www.musinsa.com/products/1628092"
+    }
+  ]
+},
+{
+  "id": "kith-columbia-bugaboo-40th",
+  "category": "fashion",
+  "hue": 204,
+  "brand": "키스 × 컬럼비아 (Kith × Columbia)",
+  "name": "키스 × 컬럼비아 부가부 40주년 컬렉션 – 2026 부가부 자켓 (Kith for Columbia Bugaboo 40th Anniversary)",
+  "keywords": [
+    "키스 컬럼비아",
+    "Kith Columbia",
+    "부가부 40주년",
+    "부가부 자켓",
+    "Bugaboo 40th",
+    "Kith Bugaboo",
+    "부가부 인터체인지 자켓",
+    "컬럼비아 부가부",
+    "부가부 2026",
+    "Kith for Columbia"
+  ],
+  "status": "soldout",
+  "statusLabel": "12/29 01시 발매 · 2026·2010·2000·1986 US 품절 · 1990 XS만 남음",
+  "price": "595달러 (약 86만 원)",
+  "priceUnit": "Kith US 2026 부가부 자켓(Fury) 595달러 · 1986·1990·2000·2010 모델 각 345달러 · 일본 113,850엔/66,000엔 · 2026-12-28 11:00 ET(한국 12/29 01:00) 발매",
+  "priceCompare": "국내 컬럼비아 코리아 [Bugaboo 40th] 남성 부가부 II 1986 인터체인지 자켓 리미티드 에디션 299,000원도 SOLD OUT(평점 5.0·리뷰 7) · Kith US 1990 버가모 XS만 잔여 · eBay 2010 XL 700달러 호가·2000 XL 519.99달러 최고가 제안 · Grailed 2010 XL 1,200달러 매물",
+  "oneLine": "컬럼비아의 3-in-1 부가부 자켓 40주년을 기념해 키스가 1986·1990·2000·2010·2026 다섯 모델을 다시 만들었습니다. 12월 28일 미국 동부시간 오전 11시에 발매된 뒤 두 시간 만에 대표 모델이 품절됐고, 국내 컬럼비아의 40주년 한정판도 이미 팔렸습니다.",
+  "soldOutReason": "키스는 2026년 12월 28일 오전 11시(미국 동부시간, 한국 12월 29일 오전 1시) Kith.com과 키스 앱, 미국·캐나다·일본 매장에서 부가부 40주년 컬렉션을 발매했습니다. 발매 약 두 시간 뒤 2026년형(595달러)과 2010·2000·1986년형(각 345달러)이 품절됐고, 1990년형 버가모만 XS가 남았습니다. 12월 29일 오전 확인 기준 Kith US 컬렉션 페이지에는 2026·2010·2000·1986 네 모델이 모두 Sold Out이고 1990만 XS를 담을 수 있으며, 일본 키스몰은 2010·2000·1990·1986이 품절이고 2026년형만 XS·S·M 예약 주문을 받습니다. 같은 주 컬럼비아 코리아가 내놓은 [Bugaboo 40th] 남성 부가부 II 1986 인터체인지 자켓 리미티드 에디션(299,000원·틸·퍼플 포인트)도 SOLD OUT 상태입니다.",
+  "whyHot": "부가부 자켓은 1986년 컬럼비아가 스키어를 위해 내놓은 3-in-1 자켓으로, 방수 아우터와 플리스 내피를 지퍼·스냅·소매 고리로 연결해 외피만, 내피만, 또는 합쳐서 입을 수 있는 것이 특징입니다. 40주년 컬렉션은 1986년 오리지널(벨크로 플래킷·플리스), 1990년 베르가모(빈티지 등산 그래픽·높은 칼라), 2000년 미션(숨겨진 후드·스트라토나일론 어깨), 2010년 스위프트(분리형 후드·체스트 포켓), 키스가 직접 디자인한 2026년 퓨리(분리형 후드·하이파일 플리스·본디드 포켓·40주년 자수)로 40년을 한 번에 보여줍니다. 여기에 부가부트 II(250달러), 더플백(195달러), 장갑(95달러), 모자(75달러)가 함께 나와 부가부 40주년, 키스 컬럼비아 검색이 쏟아졌고 국내에서도 리미티드 에디션이 빠르게 팔렸습니다.",
+  "caution": "키스 컬렉션은 1인 2개 구매 제한과 최종 판매(교환·환불 불가) 조건이 붙고, Kith US 제품 페이지에는 미국과 캐나다에서만 판매한다고 적혀 있어 한국으로 바로 배송되지 않습니다. 사이즈는 레귤레이티드 레이어러블 핏으로 정사이즈가 맞는다고 안내되지만, 해외 직구·배대지 이용 시 관세와 반품 불가 위험을 감안해야 합니다. 40주년 기념 리미티드 에디션은 발매 직후 품절되고 재입고가 거의 없어, 웃돈을 주고 사기 전에 국내 컬럼비아 정규 부가부 라인(299,000원)이나 라이트·캐스케이드 모델과 보온성·가격을 비교하는 편이 안전합니다. 미국 키스 페이지 기준 1990년형은 XS만 남아 있어 한국인 평균 체형에는 작을 수 있습니다.",
+  "alternatives": [
+    {
+      "rank": 1,
+      "name": "컬럼비아 남성 부가부 II 1986 인터체인지 자켓 (C74WE5875330)",
+      "brand": "컬럼비아 (Columbia)",
+      "price": "299,000원",
+      "priceBasis": "컬럼비아 코리아 공식몰 299,000원 · 무신사 아울렛 259,000원(평점 4.7·리뷰 11개) · 29CM 259,000원(리뷰 13개) (2026-12-28 확인) · 겉감 나일론 100%·플리스 내피·베트남 생산",
+      "similarity": 92,
+      "point": "같은 부가부 3-in-1 라인의 국내 정규 모델 — 25만 9천 원",
+      "reviewSummary": "무신사 리뷰 11개 평점 4.7, 29CM 리뷰 13개입니다. '기장이 짧고 품이 넉넉해 90년대 느낌이 나고 예쁘다', '내피 플리스를 분리해 단독으로도 입을 수 있어 활용도가 높다', '바람을 잘 막아 따뜻하다'는 호평이 많습니다. 반면 '어깨는 크고 가슴·배는 핏하다', '사이즈가 커서 한 사이즈 다운이 낫다'는 엇갈린 후기와 '밑단 조임 스트링이 없다'는 아쉬움도 있습니다.",
+      "pros": [
+        "같은 부가부 3-in-1 구조를 29만 9천 원에",
+        "무신사·29CM 아울렛 259,000원",
+        "무신사 리뷰 11개·평점 4.7, 29CM 리뷰 13개"
+      ],
+      "cons": [
+        "키스 40주년 콜라보 한정판은 아님",
+        "어깨·가슴 핏이 사람마다 다르다는 후기",
+        "재고가 사이즈별로 빠르게 바뀜"
+      ],
+      "coupangQuery": "컬럼비아 남성 부가부 II 1986 인터체인지 자켓",
+      "affiliateUrl": ""
+    },
+    {
+      "rank": 2,
+      "name": "컬럼비아 공용 캐스케이드 인터체인지 자켓 (WE6671)",
+      "brand": "컬럼비아 (Columbia)",
+      "price": "323,000원",
+      "priceBasis": "컬럼비아 코리아 323,000원(정가 399,000원 19% 할인·평점 4.9·리뷰 14개) · 롯데ON 323,000원 · 현대Hmall 274,550원(15% 추가 할인) (2026-12-29 확인) · 오리솜털 90% 다운 내피·Omni-Tech·90~110(XS~XXL)",
+      "similarity": 84,
+      "point": "다운 내피를 넣은 3-in-1 — 32만 3천 원·평점 4.9",
+      "reviewSummary": "컬럼비아 공식몰 평점 4.9(리뷰 14개)입니다. 171cm·68kg 사용자가 100 사이즈를 입어 '살짝 크지만 두꺼운 이너를 입기에 여유 있고, 필파워 700 다운 내피 덕에 강풍에도 따뜻했다', '소매가 길지만 벨크로로 조절된다'고 전했습니다. 다만 이 후기는 브랜드 제품 협찬 글이라 참고용으로만 보고, 오리솜털 90%라 관리·세탁이 까다로울 수 있습니다.",
+      "pros": [
+        "오리솜털 90% 다운 내피로 보온성 강화",
+        "Omni-Tech 방수·3-in-1 구조",
+        "공식몰 평점 4.9(리뷰 14개)"
+      ],
+      "cons": [
+        "부가부 아카이브 디자인은 아님",
+        "후기 상당수가 협찬·체험단",
+        "다운 내피 관리·세탁 주의"
+      ],
+      "coupangQuery": "컬럼비아 공용 캐스케이드 인터체인지 자켓 WE6671",
+      "affiliateUrl": ""
+    },
+    {
+      "rank": 3,
+      "name": "컬럼비아 남성 부가부 라이트 인터체인지 자켓 (C73PG2065)",
+      "brand": "컬럼비아 (Columbia)",
+      "price": "419,000원",
+      "priceBasis": "컬럼비아 코리아 공식몰 419,000원 · 현대Hmall(하프클럽) 423,500원 (2026-12-28~29 확인) · 겉감 나일론 100%·Omni-Shield 발수·레귤러 핏·베트남 생산",
+      "similarity": 80,
+      "point": "오리지널보다 가벼운 3-in-1 발수 자켓 — 41만 9천 원",
+      "reviewSummary": "일본 실사용 리뷰(2026-12-14)에 따르면 M 사이즈 약 996g으로 '아우터 단품은 가볍고 라이너 단품은 봄·가을에 입기 좋다', '오무니실드 발수로 가벼운 비는 막아 준다'는 평이 있습니다. 반면 '플리스 라이너 소매에 보풀이 생긴다', '단독 세탁·세탁망 사용·유연제 금지' 등 관리가 번거롭고, 레귤러 핏이라 몸에 붙는 실루엣을 원하면 크게 느껴진다는 단점이 있습니다.",
+      "pros": [
+        "40주년 아카이브 컬렉션의 경량 3-in-1",
+        "Omni-Shield 발수·단독 착용 가능한 플리스",
+        "정규 부가부 II보다 가벼움(약 996g)"
+      ],
+      "cons": [
+        "419,000원으로 정규 부가부 II보다 비쌈",
+        "플리스 보풀·단독 세탁 등 관리 번거로움",
+        "다운·보아 내피보다 보온성 낮음"
+      ],
+      "coupangQuery": "컬럼비아 남성 부가부 라이트 인터체인지 자켓",
+      "affiliateUrl": ""
+    }
+  ],
+  "sources": [
+    {
+      "label": "Kith · Monday Program 컬렉션 — 2026 부가부 595달러·1986·1990·2000·2010 345달러, 2026·2010·2000·1986 Sold Out·1990 XS (2026-12-29 확인)",
+      "url": "https://kith.com/collections/kith-monday-program"
+    },
+    {
+      "label": "Kith · Kith for Columbia 2026 Bugaboo Jacket (Fury) — 595달러·Sold Out·미국·캐나다 한정·1인 2개·최종 판매 (2026-12-29 확인)",
+      "url": "https://kith.com/products/co2198031610"
+    },
+    {
+      "label": "Kith · Kith for Columbia 1986 Bugaboo Jacket (Black) — 345달러·Sold Out",
+      "url": "https://kith.com/products/co2197991010"
+    },
+    {
+      "label": "Kith · Kith for Columbia 1990 Bugaboo Jacket (Bergamot) — 345달러·XS만 구매 가능",
+      "url": "https://kith.com/products/co2198001850"
+    },
+    {
+      "label": "Kith · Kith for Columbia 2000 Bugaboo Jacket (Mission) — 345달러·Sold Out",
+      "url": "https://kith.com/products/co2198011221"
+    },
+    {
+      "label": "Kith · Kith for Columbia 2010 Bugaboo Jacket (Swift) — 345달러·Sold Out",
+      "url": "https://kith.com/products/co2198021437"
+    },
+    {
+      "label": "Kith Japan · Monday Program — 2026 113,850엔 예약(XS·S·M), 2010·2000·1990·1986 66,000엔 품절 (2026-12-29 확인)",
+      "url": "https://jp.kith.com/en/collections/kith-monday-program"
+    },
+    {
+      "label": "Kith Editorial · Kith and Columbia Sportswear Reunite for the Bugaboo Jacket's 40th Anniversary (2026-12-23)",
+      "url": "https://kith.com/blogs/discover/kith-and-columbia-sportswear-reunite-for-the-bugaboo-jacket-s-40th-anniversary"
+    },
+    {
+      "label": "ST Magazine · Kith x Columbia Bugaboo Jacket 40th Anniversary 2026 — 연도별 모델 차이·일본 가격·발매 시각 (2026-12-28 업데이트)",
+      "url": "https://www.stmagazine.net/en/kith-columbia-bugaboo-jacket-40th-anniversary-2026"
+    },
+    {
+      "label": "JustFresh · Kith x Columbia Bugaboo 40th Anniversary, Out Dec 28 — 가격·판매처 정리 (2026-12-28 업데이트)",
+      "url": "https://www.justfresh.co/fashion/kith-columbia-bugaboo-40th-anniversary-collection-december-28"
+    },
+    {
+      "label": "The Flip Call · Kith for Columbia Bugaboo 40th release date & resale price — 2시간 내 2026·2010·2000 품절·eBay 호가 (2026-12-28)",
+      "url": "https://theflipcall.com/drops/kith-columbia-bugaboo-40th-anniversary-dec28/"
+    },
+    {
+      "label": "Dropify · Kith restock alerts — 2026 Fury 88분 만에 품절·1986 Black 4.9시간 만에 품절 (2026-12-28)",
+      "url": "https://dropify.cloud/brand/kith"
+    },
+    {
+      "label": "컬럼비아 코리아 · [Bugaboo 40th] 남성 부가부 II 1986 인터체인지 자켓 리미티드 에디션 C74WM5875013 — 299,000원·SOLD OUT (2026-12-29 확인)",
+      "url": "https://www.columbiakorea.co.kr/product/view.asp?pno=22479"
+    },
+    {
+      "label": "컬럼비아 코리아 · BUGABOO IS BACK 40주년 에디션 — 리미티드 에디션 SOLD OUT·평점 5.0(리뷰 7)·정규 부가부 II 299,000원·라이트 419,000원·라이너 119,000원 (2026-12-29 확인)",
+      "url": "https://www.columbiakorea.co.kr/event/261116/bugaboo.asp"
+    },
+    {
+      "label": "컬럼비아 코리아 · 남성 부가부 II 1986 인터체인지 자켓 C74WE5875330 — 299,000원·Omni-Tech·플리스 내피·나일론 100%",
+      "url": "https://www.columbiakorea.co.kr/product/view.asp?pno=21596"
+    },
+    {
+      "label": "무신사 · 컬럼비아 부가부 II 1986 인터체인지 - 블랙 — 259,000원·평점 4.7·리뷰 11개 (2026-12-28 확인)",
+      "url": "https://www.musinsa.com/products/4433989"
+    },
+    {
+      "label": "29CM · 컬럼비아 부가부 1986 인터체인지 자켓 (010) — 259,000원·리뷰 13개 (2026-12-29 확인)",
+      "url": "https://www.29cm.co.kr/products/2821546"
+    },
+    {
+      "label": "컬럼비아 코리아 · 남성 부가부 라이트 인터체인지 자켓 C73PG2065278 — 419,000원·Omni-Shield·레귤러 핏 (2026-12-29 확인)",
+      "url": "https://www.columbiakorea.co.kr/product/view.asp?pno=22045"
+    },
+    {
+      "label": "Enjoy Mens Life · 컬럼비아 부가부 라이트 인터체인지 자켓 PG2065 리뷰 — 996g(M)·39,600엔·플리스 보풀·단독 세탁 (2026-12-14)",
+      "url": "https://enjoy-menslife.com/columbia-bugaboo-light-interchange-jacket-pg2065-review/"
+    },
+    {
+      "label": "롯데ON · 컬럼비아 공용 캐스케이드 인터체인지 자켓 WE6671 — 323,000원·오리솜털 90% 내피·90~110 사이즈 (2026-12-29 확인)",
+      "url": "https://www.lotteon.com/p/product/LE1220549917"
+    },
+    {
+      "label": "현대Hmall · 컬럼비아 공용 캐스케이드 인터체인지 자켓 C74WE6671 010 — 274,550원(정상가 323,000원 15% 할인)",
+      "url": "https://www.hmall.com/md/pda/itemPtc?slitmCd=2253701975"
+    },
+    {
+      "label": "세미콜론 · 키스 X 컬럼비아 부가부 재킷 40주년 컬렉션 총정리 — 컬럼비아 코리아 리미티드 에디션 품절 (2026-12-27)",
+      "url": "https://semicolon-dev.tistory.com/517"
     }
   ]
 }
