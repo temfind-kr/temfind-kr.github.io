@@ -31,6 +31,7 @@ SITE = "https://temfind.kr"
 INDEX = os.path.join(ROOT, "index.html")
 DATAJS = os.path.join(ROOT, "data.js")
 LIFENEWS = os.path.join(ROOT, "life_news.json")
+HEALTHJSON = os.path.join(ROOT, "health_articles.json")
 CREDITS = os.path.join(ROOT, "images", "credits.json")
 
 GA4_ID = "G-T4VPKXQ9Z3"
@@ -61,6 +62,11 @@ try:
     LIFE = json.load(open(LIFENEWS, encoding="utf-8"))["articles"]
 except Exception:
     LIFE = []
+
+try:
+    HEALTH = json.load(open(HEALTHJSON, encoding="utf-8"))["articles"]
+except Exception:
+    HEALTH = []
 
 try:
     IMAGES = json.load(open(CREDITS, encoding="utf-8"))
@@ -345,7 +351,7 @@ def page(title, desc, canonical, body, extra_head="", body_class="", keywords=""
 {GA4_HEAD}
 {ADSENSE_HEAD}
 {FONT_LINK}
-<link rel="stylesheet" href="/style.css?v=20261221-anim6" />
+<link rel="stylesheet" href="/style.css?v=20261230-health1" />
 {FAVICON}
 <script>if(window.matchMedia&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){{document.documentElement.classList.add("reveal-ready");}}</script>
 <meta property="og:type" content="{og_type}" />
@@ -451,6 +457,8 @@ def header_html(active="", home=False):
         nav.append(f'<a class="cat-link {life_cls}" href="#life-news" data-nav="life">생활·돈 뉴스</a>')
     else:
         nav.append(f'<a class="cat-link {life_cls}" href="/#life-news" data-nav="life">생활·돈 뉴스</a>')
+    health_cls = "is-active" if active == "health" else ""
+    nav.append(f'<a class="cat-link {health_cls}" href="/health/" data-nav="health">건강·영양제</a>')
     sub_cls = "is-active" if active == "subsidy" else ""
     nav.append(f'<a class="cat-link cat-subsidy {sub_cls}" href="/subsidy/">지원금 체크기</a>')
 
@@ -527,6 +535,7 @@ FOOTER = f"""<footer class="site-foot">
         <a href="/about/#method">데이터 수집 기준</a>
         <a href="/about/#affiliate">제휴 마케팅(쿠팡 파트너스) 안내</a>
         <a href="/about/#privacy">개인정보처리방침</a>
+        <a href="/health/">건강·영양제 저널</a>
         <a href="/subsidy/">지원금 체크기</a>
       </nav>
     </div>
@@ -1364,6 +1373,327 @@ def life_page(a, idx):
     return page(title, desc, url, body, extra, body_class="article-page", keywords=", ".join(a.get("keywords", [])[:12]), og_type="article")
 
 
+# ---------------------------------------------------------------- 건강·영양제 저널
+
+HEALTH_DISCLAIMER = (
+    "본 콘텐츠는 의학적 진단·치료를 대신하지 않는 일반 건강정보입니다.",
+    "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
+)
+
+
+def health_product_url(pr):
+    u = (pr.get("affiliateUrl") or "").strip()
+    if re.match(r"^https?://", u):
+        return u
+    return "https://www.coupang.com/np/search?q=" + urllib.parse.quote(pr.get("query") or pr.get("label", ""), safe="")
+
+
+def health_section_html(s):
+    t = s.get("type", "paragraphs")
+    sid = e(s.get("id") or t)
+    heading = f'<h2>{e(s.get("heading", ""))}</h2>' if s.get("heading") else ""
+    intro = f'<p class="health-sec-intro">{e(s.get("intro", ""))}</p>' if s.get("intro") else ""
+    inner = ""
+    if t == "paragraphs":
+        inner = "".join(f"<p>{e(x)}</p>" for x in s.get("paragraphs", []))
+    elif t == "table":
+        head = "".join(f'<th scope="col">{e(c)}</th>' for c in s.get("columns", []))
+        rows = "".join(
+            "<tr>" + "".join(f"<td>{e(c)}</td>" for c in row) + "</tr>"
+            for row in s.get("rows", [])
+        )
+        note = f'<p class="health-table-note">{e(s.get("note", ""))}</p>' if s.get("note") else ""
+        inner = (
+            f'<div class="health-table-wrap" role="region" aria-label="{e(s.get("heading", "비교표"))}" tabindex="0">'
+            f'<table class="health-table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>'
+            f'<p class="health-table-hint">표가 넓으면 좌우로 밀어서 볼 수 있습니다.</p>{note}'
+        )
+    elif t == "proscons":
+        items = []
+        for it in s.get("items", []):
+            items.append(
+                '<div class="health-pc-item">'
+                f'<h3>{e(it.get("name", ""))}</h3>'
+                f'<div class="health-pc-row"><span class="pc-tag pc-good">장점</span><p>{e(it.get("good", ""))}</p></div>'
+                f'<div class="health-pc-row"><span class="pc-tag pc-caution">주의</span><p>{e(it.get("caution", ""))}</p></div>'
+                "</div>"
+            )
+        inner = f'<div class="health-pc-grid">{"".join(items)}</div>'
+    elif t == "checklist":
+        li = "".join(f"<li>{e(x)}</li>" for x in s.get("items", []))
+        inner = f'<div class="check-box health-check"><ul>{li}</ul></div>'
+    elif t == "warn":
+        tone = s.get("tone", "blue")
+        items = "".join(
+            f'<li><b>{e(it.get("title", ""))}</b> {e(it.get("text", ""))}</li>'
+            for it in s.get("items", [])
+        )
+        inner = f'<div class="health-warn tone-{e(tone)}"><ul class="health-warn-list">{items}</ul></div>'
+    elif t == "callout":
+        inner = f'<div class="health-callout">{"".join(f"<p>{e(x)}</p>" for x in s.get("paragraphs", []))}</div>'
+    else:
+        inner = "".join(f"<p>{e(x)}</p>" for x in s.get("paragraphs", []))
+    return f'<section class="article-sec health-sec" id="{sid}" data-reveal>{heading}{intro}{inner}</section>'
+
+
+def health_product_html(pr):
+    href = health_product_url(pr)
+    note = f'<span class="hp-note">{e(pr.get("note", ""))}</span>' if pr.get("note") else ""
+    return (
+        f'<a class="health-product" href="{e(href)}" target="_blank" rel="sponsored nofollow noopener" '
+        f'data-health-product="{e(pr.get("label", ""))}">'
+        '<span class="hp-kicker">쿠팡 검색</span>'
+        f'<strong class="hp-label">{e(pr.get("label", ""))}</strong>'
+        f'{note}'
+        '<span class="hp-cta">쿠팡에서 찾아보기</span>'
+        '</a>'
+    )
+
+
+def health_disclosure_html():
+    ps = "".join(f"<p>{e(x)}</p>" for x in HEALTH_DISCLAIMER)
+    return f'<div class="health-disclosure">{ps}</div>'
+
+
+def health_page(a, idx):
+    url = f"{SITE}/health/{a['slug']}/"
+    title = f"{a['title']} | TEMFIND 건강·영양제 저널"
+    desc = a["summary"]
+    date = a.get("datePublished") or UPDATED
+    secs = "".join(health_section_html(s) for s in a.get("sections", []))
+    keys = "".join(f"<li>{e(x)}</li>" for x in a.get("keyPoints", []))
+    prods = "".join(health_product_html(pr) for pr in a.get("products", []))
+    prods_sec = ""
+    if prods:
+        pnote = f'<p class="health-products-note">{e(a["productsNote"])}</p>' if a.get("productsNote") else ""
+        prods_sec = (
+            '<section class="article-sec health-products-sec" id="products" data-reveal>'
+            f'<h2>{e(a.get("productsHeading", "관련 제품 찾아보기"))}</h2>'
+            f'<div class="health-products cols-{min(len(a.get("products", [])), 3)}">{prods}</div>{pnote}</section>'
+        )
+    srcs = "".join(
+        f'<li><a href="{e(s["url"])}" target="_blank" rel="noopener nofollow">{e(s["label"])}</a></li>'
+        for s in a.get("sources", [])
+    )
+    rel = [x for x in HEALTH if x["slug"] != a["slug"]][:3]
+    rel_rows = "".join(
+        f'<li><a href="/health/{e(x["slug"])}/"><span class="side-cat">건강·영양제 · {e(x.get("category", ""))}</span>'
+        f'<strong>{e(x["cardTitle"])}</strong>'
+        f'<span class="side-sub">{e(first_sentence(x["summary"], 54))}</span></a></li>'
+        for x in rel
+    )
+    side = f"""<aside class="article-side">
+  {ad_slot("side-top", "ad-side")}
+  <div class="side-box" data-reveal>
+    <h3>건강·영양제 저널</h3>
+    <ul class="side-list">{rel_rows}</ul>
+    <p class="side-more"><a href="/health/">저널 전체 보기</a></p>
+  </div>
+  {ad_slot("side-bottom", "ad-side")}
+</aside>"""
+
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "TEMFIND", "item": f"{SITE}/"},
+                    {"@type": "ListItem", "position": 2, "name": "건강·영양제", "item": f"{SITE}/health/"},
+                    {"@type": "ListItem", "position": 3, "name": a["title"], "item": url},
+                ],
+            },
+            {
+                "@type": "Article",
+                "headline": a["title"],
+                "description": a["summary"],
+                "datePublished": date,
+                "dateModified": date,
+                "inLanguage": "ko-KR",
+                "articleSection": "건강·영양제",
+                "author": {"@type": "Organization", "name": "TEMFIND 리서치팀"},
+                "publisher": {"@type": "Organization", "name": "TEMFIND", "url": SITE + "/"},
+                "mainEntityOfPage": url,
+            },
+        ],
+    }
+    extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+    body = f"""{header_html(active="health", home=False)}
+<div class="read-progress" aria-hidden="true"><i></i></div>
+<main id="main" class="article-main health-main">
+<div class="wrap article-grid">
+  <article class="article health-article">
+    <nav class="crumb" aria-label="위치">
+      <a href="/">TEMFIND</a><span>›</span><a href="/health/">건강·영양제</a><span>›</span>
+      <span aria-current="page">{e(a.get("category", ""))}</span>
+    </nav>
+    <header class="article-head">
+      <span class="kicker-pill kicker-health">건강·영양제 · {e(a.get("category", ""))}</span>
+      <h1>{e(a["title"])}</h1>
+      <div class="article-meta">
+        <span>{e(date_dot(date))} 발행</span><span class="meta-sep">|</span>
+        <span>TEMFIND 리서치팀</span><span class="meta-sep">|</span>
+        <span>읽기 {a.get("readMinutes", 5)}분</span>
+      </div>
+    </header>
+    {ad_slot("article-top", "ad-banner")}
+    <div class="health-hero" aria-hidden="true" data-reveal>
+      <span class="health-hero-kicker">TEMFIND · 건강·영양제 저널</span>
+      <span class="health-hero-title">{e(a["cardTitle"])}</span>
+      <span class="health-hero-date">{e(date_dot(date))} · {e(a.get("category", ""))}</span>
+    </div>
+    <p class="article-deck">{e(a["deck"])}</p>
+    <aside class="key-box" aria-label="핵심 3줄 요약" data-reveal>
+      <h2>핵심 3줄 요약</h2>
+      <ul>{keys}</ul>
+    </aside>
+    {secs}
+    {prods_sec}
+    <section class="article-sec src-sec" id="sources" data-reveal>
+      <h2>이 기사의 출처</h2>
+      <ul class="src">{srcs}</ul>
+      <p class="item-note">식약처 고시·공공기관 안내·공개 자료를 바탕으로 정리한 일반 건강정보입니다. 제품의 효능·복용법은 제품 표시와 의사·약사 안내를 우선하세요.</p>
+    </section>
+    {health_disclosure_html()}
+  </article>
+  {side}
+</div>
+<script>
+(function () {{
+  Array.prototype.forEach.call(document.querySelectorAll("a.health-product"), function (a, i) {{
+    a.addEventListener("click", function () {{
+      try {{
+        gtag("event", "coupang_click", {{
+          item_id: {json.dumps(a['slug'])}, item_name: a.getAttribute("data-health-product") || "",
+          alt_rank: i + 1, page_type: "health"
+        }});
+      }} catch (err) {{}}
+    }});
+  }});
+  function initAdSlots(){{
+    Array.prototype.forEach.call(document.querySelectorAll(".ad-slot"), function(box){{
+      var ins = box.querySelector("ins.adsbygoogle");
+      if(!ins) return;
+      function sync(){{
+        var st = ins.getAttribute("data-ad-status");
+        if(st === "filled") box.classList.add("is-filled");
+        else if(st === "unfilled") box.classList.remove("is-filled");
+      }}
+      if(window.MutationObserver) new MutationObserver(sync).observe(ins, {{attributes:true, attributeFilter:["data-ad-status"]}});
+      sync();
+    }});
+  }}
+  initAdSlots();
+}})();
+</script>
+</main>
+{FOOTER}"""
+    return page(title, desc, url, body, extra, body_class="article-page", keywords=", ".join(a.get("keywords", [])[:12]), og_type="article")
+
+
+def health_index_page():
+    url = f"{SITE}/health/"
+    title = "건강·영양제 저널 | TEMFIND"
+    desc = "논문·식약처 기준 기반 성분 가이드. 영양제 상극 조합과 복용 시간, 식후 혈당 스파이크, 숙취·간 관리, 복통 증상까지 TEMFIND 건강·영양제 저널에서 확인하세요."
+    cats = []
+    for a in HEALTH:
+        c = a.get("category", "")
+        if c and c not in cats:
+            cats.append(c)
+    chips = ['<button type="button" class="feed-chip is-active" data-health-filter="all">전체</button>']
+    chips += [f'<button type="button" class="feed-chip" data-health-filter="{e(c)}">{e(c)}</button>' for c in cats]
+    cards = []
+    for a in HEALTH:
+        cards.append(
+            f'<article class="health-card" data-health-cat="{e(a.get("category", ""))}" data-reveal>'
+            f'<a href="/health/{e(a["slug"])}/">'
+            f'<div class="health-card-top"><span class="health-card-cat">{e(a.get("category", ""))}</span>'
+            f'<span class="health-card-date">{e(date_dot(a.get("datePublished", UPDATED)))}</span></div>'
+            f'<h2 class="health-card-title">{e(a["cardTitle"])}</h2>'
+            f'<p class="health-card-summary">{e(a["summary"])}</p>'
+            f'<div class="health-card-foot"><span>읽기 {a.get("readMinutes", 5)}분</span>'
+            '<span class="health-card-go">기사 읽기 <span aria-hidden="true">›</span></span></div>'
+            '</a></article>'
+        )
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "TEMFIND", "item": f"{SITE}/"},
+                    {"@type": "ListItem", "position": 2, "name": "건강·영양제", "item": url},
+                ],
+            },
+            {
+                "@type": "CollectionPage",
+                "name": "TEMFIND 건강·영양제 저널",
+                "description": "논문·식약처 기준 기반 성분 가이드",
+                "url": url,
+                "inLanguage": "ko-KR",
+            },
+        ],
+    }
+    extra = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+    body = f"""{header_html(active="health", home=False)}
+<main id="main" class="health-index-main">
+<div class="wrap">
+  <nav class="crumb" aria-label="위치"><a href="/">TEMFIND</a><span>›</span><span aria-current="page">건강·영양제</span></nav>
+  <header class="health-index-head">
+    <span class="kicker-pill kicker-health">HEALTH JOURNAL</span>
+    <h1>건강·영양제 저널</h1>
+    <p class="health-index-deck"><strong>논문·식약처 기준 기반 성분 가이드</strong> — 영양제 복용 시간부터 식후 혈당, 숙취·간 관리, 복통 증상까지. 매일 궁금해지는 건강 질문을 식약처 고시와 공개 기준으로 확인해 정리합니다.</p>
+    <p class="doc-meta">전체 {len(HEALTH)}편 · {e(date_kr(UPDATED))} 기준</p>
+  </header>
+  <div class="health-filter">
+    <div class="feed-chips" role="group" aria-label="주제 필터">{''.join(chips)}</div>
+    <span class="sec-count" id="healthCount">전체 {len(HEALTH)}건</span>
+  </div>
+  <div class="health-grid" id="healthGrid">{''.join(cards)}</div>
+  <p class="feed-empty" id="healthEmpty" hidden>해당 주제의 글이 아직 없습니다.</p>
+  <div class="health-index-note">
+    <p>이 저널의 모든 글은 식약처 고시·공공기관 안내·공개 연구 자료를 바탕으로 정리한 일반 건강정보이며, 특정 상품의 효능·효과를 보증하지 않습니다.</p>
+  </div>
+  {health_disclosure_html()}
+</div>
+</main>
+{FOOTER}
+<script>
+(function(){{
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".health-card"));
+  var btns = Array.prototype.slice.call(document.querySelectorAll("[data-health-filter]"));
+  var empty = document.getElementById("healthEmpty");
+  var countEl = document.getElementById("healthCount");
+  btns.forEach(function(btn){{
+    btn.addEventListener("click", function(){{
+      var cat = btn.getAttribute("data-health-filter");
+      btns.forEach(function(b){{ b.classList.toggle("is-active", b === btn); }});
+      var shown = 0;
+      cards.forEach(function(c){{
+        var on = cat === "all" || c.getAttribute("data-health-cat") === cat;
+        c.hidden = !on;
+        if(on) shown++;
+      }});
+      if(empty) empty.hidden = shown > 0;
+      if(countEl) countEl.textContent = (cat === "all" ? "전체 " : cat + " ") + shown + "건";
+    }});
+  }});
+}})();
+</script>"""
+    return page(title, desc, url, body, extra, body_class="health-index-page", keywords="건강 정보, 영양제 복용 시간, 식약처 기능성, 식후 혈당, 숙취, 복통, 건강 저널")
+
+
+def write_health():
+    d = os.path.join(ROOT, "health")
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(health_index_page())
+    for idx, a in enumerate(HEALTH):
+        ad = os.path.join(d, a["slug"])
+        os.makedirs(ad, exist_ok=True)
+        open(os.path.join(ad, "index.html"), "w", encoding="utf-8").write(health_page(a, idx))
+    print("건강·영양제 저널", len(HEALTH), "편 + 인덱스 생성")
+
+
 # ---------------------------------------------------------------- about
 
 
@@ -1376,6 +1706,10 @@ def write_about():
     life_rows = "".join(
         f'<li><a href="/item/{e(a["slug"])}/">{e(a["title"])}</a> <span>생활·돈 뉴스</span></li>'
         for a in LIFE
+    )
+    health_rows = "".join(
+        f'<li><a href="/health/{e(a["slug"])}/">{e(a["title"])}</a> <span>건강·영양제</span></li>'
+        for a in HEALTH
     )
     photo_rows = "".join(
         f'<li><a href="{e(c["source"])}" target="_blank" rel="noopener nofollow">{e(c["creator"])}</a>'
@@ -1390,7 +1724,7 @@ def write_about():
     <span class="kicker-pill">서비스 소개</span>
     <h1>품절된 인기템, 그 다음 선택을 정리합니다</h1>
     <p class="doc-deck">TEMFIND는 매대에서 사라진 인기 제품과 지금 실제로 구할 수 있는 대체품을 가격·유사도·후기로 비교하는 뉴스·매거진형 리포트입니다. 생활 속 돈이 되는 제도를 확인하는 <a href="/subsidy/">지원금·환급금 10초 체크기</a>도 함께 운영합니다.</p>
-    <p class="doc-meta">현재 {e(UPDATED)} 기준 품절·구하기 힘든 템 {len(PRODUCTS)}종 · 대체품 {TOTAL_ALTS}종 · 생활·돈 뉴스 {len(LIFE)}편</p>
+    <p class="doc-meta">현재 {e(UPDATED)} 기준 품절·구하기 힘든 템 {len(PRODUCTS)}종 · 대체품 {TOTAL_ALTS}종 · 생활·돈 뉴스 {len(LIFE)}편 · 건강·영양제 저널 {len(HEALTH)}편</p>
   </header>
 
   <section class="doc-sec" id="about">
@@ -1439,6 +1773,8 @@ def write_about():
     <ul class="src">{rows}</ul>
     <h3 class="doc-sub">생활·돈 뉴스 ({len(LIFE)}편)</h3>
     <ul class="src">{life_rows}</ul>
+    <h3 class="doc-sub">건강·영양제 저널 ({len(HEALTH)}편)</h3>
+    <ul class="src">{health_rows}</ul>
   </section>
 </div>
 </main>
@@ -1464,7 +1800,9 @@ def write_sitemap():
         (f"{SITE}/", "1.0"),
         (f"{SITE}/about/", "0.5"),
         (f"{SITE}/subsidy/", "0.8"),
+        (f"{SITE}/health/", "0.9"),
     ]
+    urls += [(f"{SITE}/health/{a['slug']}/", "0.8") for a in HEALTH]
     urls += [(f"{SITE}/item/{p['id']}/", "0.8") for p in PRODUCTS]
     urls += [(f"{SITE}/item/{a['slug']}/", "0.7") for a in LIFE]
     items = "".join(
@@ -1556,6 +1894,16 @@ def rss_entries():
             "seq": seq,
         })
         seq += 1
+    for a in HEALTH:
+        entries.append({
+            "title": strip_emoji(a["title"]),
+            "link": f"{SITE}/health/{a['slug']}/",
+            "description": strip_emoji(a.get("summary", "")),
+            "category": "건강·영양제",
+            "date": item_date(a),
+            "seq": seq,
+        })
+        seq += 1
     for p in reversed(PRODUCTS):
         parts = [
             strip_emoji(p.get("oneLine", "")),
@@ -1607,7 +1955,7 @@ def write_rss():
     root = ET.fromstring(xml)
     channel = root.find("channel")
     n = len(channel.findall("item")) if channel is not None else 0
-    if root.tag != "rss" or root.get("version") != "2.0" or n != len(PRODUCTS) + len(LIFE):
+    if root.tag != "rss" or root.get("version") != "2.0" or n != len(PRODUCTS) + len(LIFE) + len(HEALTH):
         raise ValueError(f"rss.xml 구조 검증 실패: root={root.tag} items={n}")
     for it in channel.findall("item"):
         if EMOJI_RE.search(it.findtext("title") or "") or EMOJI_RE.search(it.findtext("description") or ""):
@@ -1649,6 +1997,7 @@ def write_subsidy_ticker():
 if __name__ == "__main__":
     build_index()
     write_items()
+    write_health()
     write_about()
     write_sitemap()
     write_rss()
