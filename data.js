@@ -3095,6 +3095,13 @@ window.TEMFIND_DATA = {
       "affiliateUrl": ""
     }
   ],
+  "relatedCoupang": {
+    "name": "노스페이스 남여공용 눕시 온볼 자켓 NJ3NS70A",
+    "kicker": "관련 상품 · 쿠팡",
+    "note": "노스페이스 눕시 온볼 자켓 · 쿠팡 판매가·재고는 시점에 따라 달라집니다",
+    "cta": "쿠팡에서 보기",
+    "affiliateUrl": "https://link.coupang.com/a/jU0I4BYW4q"
+  },
   "sources": [
     {
       "label": "노스페이스 공식몰 · 프로젝트 다운 자켓 V2 (RDS) REAL_BLACK 468,000원·리뷰 407·4.9 (2026-12-22)",
@@ -5533,7 +5540,7 @@ window.TEMFIND_DATA = {
         "리뷰 상단 노출분만 확인해 단점 정보가 부족"
       ],
       "coupangQuery": "햇반 매일잡곡밥 210g 24개",
-      "affiliateUrl": ""
+      "affiliateUrl": "https://link.coupang.com/a/jU0HI0JHEq"
     },
     {
       "rank": 2,

@@ -351,7 +351,7 @@ def page(title, desc, canonical, body, extra_head="", body_class="", keywords=""
 {GA4_HEAD}
 {ADSENSE_HEAD}
 {FONT_LINK}
-<link rel="stylesheet" href="/style.css?v=20261230-health1" />
+<link rel="stylesheet" href="/style.css?v=20261231-partner1" />
 {FAVICON}
 <script>if(window.matchMedia&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){{document.documentElement.classList.add("reveal-ready");}}</script>
 <meta property="og:type" content="{og_type}" />
@@ -972,7 +972,7 @@ def build_index():
 {alt_index_section()}
 </main>
 {FOOTER}
-<script src="/data.js?v=20261231"></script>
+<script src="/data.js?v=20261231b"></script>
 <script>{HOME_JS}</script>"""
     out = page(
         "TEMFIND — 품절·리셀·소비 트렌드 리포트",
@@ -1029,6 +1029,29 @@ def sidebar_html(related):
   </div>
   {ad_slot("side-bottom", "ad-side")}
 </aside>"""
+
+
+def related_coupang_html(p):
+    rp = p.get("relatedCoupang") or {}
+    url = (rp.get("affiliateUrl") or "").strip()
+    if not re.match(r"^https?://", url):
+        return ""
+    name = rp.get("name", "")
+    kicker = rp.get("kicker") or "관련 상품 · 쿠팡"
+    note = rp.get("note", "")
+    cta = rp.get("cta") or "쿠팡에서 보기"
+    note_html = f'<span class="related-buy-note">{e(note)}</span>' if note else ""
+    return f'''<section class="article-sec related-buy-sec" id="related-coupang" data-reveal>
+      <h2>대체품 외 관련 상품</h2>
+      <div class="related-buy">
+        <div class="related-buy-main">
+          <span class="related-buy-kicker">{e(kicker)}</span>
+          <strong class="related-buy-name">{e(name)}</strong>
+          {note_html}
+        </div>
+        <a class="alt-cta" href="{e(url)}" target="_blank" rel="sponsored nofollow noopener" data-alt="{e(name)}">{e(cta)} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>'''
 
 
 def alt_row(p, a, idx, orig):
@@ -1092,6 +1115,8 @@ def item_page(p, idx):
         for s in p.get("sources", [])
     )
     alt_rows = "".join(alt_row(p, a, i, p) for i, a in enumerate(alts))
+    _rel_html = related_coupang_html(p)
+    related_block = ("\n    " + _rel_html) if _rel_html else ""
     related = related_items(p, 4)
     side = sidebar_html(related)
 
@@ -1181,7 +1206,7 @@ def item_page(p, idx):
       <h2>지금 바로 살 수 있는 대체품 {len(alts)}종 비교</h2>
       <p class="sec-note">아래 가격은 {e(UPDATED)} 조사 시점의 판매처 표기 가격이며, 각 대체품에 가격 출처를 함께 적었습니다. 쿠폰·카드 할인에 따라 결제 금액은 달라질 수 있습니다. ‘유사도’는 성분·사양·용도가 원본과 얼마나 겹치는지를 정리한 편집 점수이며, 제품 성능 등급이 아닙니다.</p>
       <div class="alt-list">{alt_rows}</div>
-    </section>
+    </section>{related_block}
     <section class="article-sec src-sec" id="sources" data-reveal>
       <h2>이 기사의 출처</h2>
       <ul class="src">{srcs}</ul>
@@ -1438,14 +1463,17 @@ def health_section_html(s):
 
 def health_product_html(pr):
     href = health_product_url(pr)
+    direct = bool(re.match(r"^https?://", (pr.get("affiliateUrl") or "").strip()))
+    kicker = "쿠팡 상품" if direct else "쿠팡 검색"
+    cta = "쿠팡에서 보기" if direct else "쿠팡에서 찾아보기"
     note = f'<span class="hp-note">{e(pr.get("note", ""))}</span>' if pr.get("note") else ""
     return (
         f'<a class="health-product" href="{e(href)}" target="_blank" rel="sponsored nofollow noopener" '
         f'data-health-product="{e(pr.get("label", ""))}">'
-        '<span class="hp-kicker">쿠팡 검색</span>'
+        f'<span class="hp-kicker">{kicker}</span>'
         f'<strong class="hp-label">{e(pr.get("label", ""))}</strong>'
         f'{note}'
-        '<span class="hp-cta">쿠팡에서 찾아보기</span>'
+        f'<span class="hp-cta">{cta}</span>'
         '</a>'
     )
 
