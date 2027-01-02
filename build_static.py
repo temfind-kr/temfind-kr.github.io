@@ -7,11 +7,11 @@ TEMFIND 정적 콘텐츠 빌드 스크립트 (뉴스·매거진 에디토리얼 
 ----------------------
 1. index.html — 뉴스·매거진 메인 (마스트헤드·카테고리 내비·오늘의 주요 기사·많이 본 랭킹·
    지원금 체크기 프로모션·생활·돈 뉴스·최신 품절·대체품 기사 그리드·대체품 전체 목록·푸터)
-2. /item/<id>/index.html — 품절템 기사 58편 + 생활·돈 뉴스 기사 14편
+2. /item/<id>/index.html — 품절템 기사 60편 + 생활·돈 뉴스 기사 15편
    (2단 에디토리얼 레이아웃: 기사 본문 + 함께 보면 좋은 기사·사이드바 광고)
 3. /about/index.html — 서비스 소개·데이터 수집 기준·제휴 안내·개인정보처리방침·사진 출처
 4. sitemap.xml — 메인·소개·지원금 체크기·전체 기사 URL
-5. rss.xml — 네이버 서치어드바이저 제출용 RSS 2.0 피드 (품절템 58종 + 생활·돈 뉴스 14편 + 건강·영양제 저널 6편)
+5. rss.xml — 네이버 서치어드바이저 제출용 RSS 2.0 피드 (품절템 60종 + 생활·돈 뉴스 15편 + 건강·영양제 저널 7편)
 
 실행: python3 build_static.py   (작업 폴더 = 이 파일이 있는 곳)
 여러 번 실행해도 같은 결과가 나온다(idempotent).
@@ -972,7 +972,7 @@ def build_index():
 {alt_index_section()}
 </main>
 {FOOTER}
-<script src="/data.js?v=20270101"></script>
+<script src="/data.js?v=20270102"></script>
 <script>{HOME_JS}</script>"""
     out = page(
         "TEMFIND — 품절·리셀·소비 트렌드 리포트",
@@ -1862,9 +1862,11 @@ RSS_DESC = (
 )
 KST = datetime.timezone(datetime.timedelta(hours=9))
 
-# 이모지(확장 픽토그램·기호·화살표·변형 선택자) 제거용
+# 이모지(확장 픽토그램·기호·변형 선택자) 제거용
+# 주의: 화살표 블록(\u2190-\u21FF)은 제외한다. '7%→5%', '1.8→2.0%', '37%↓' 같은
+# 한국어 제목·요약의 화살표 기호(→·↓)는 의미를 가진 문장부호라서 지우면 안 된다.
 EMOJI_RE = re.compile(
-    "[\U0001F000-\U0001FAFF\u2190-\u21FF\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF"
+    "[\U0001F000-\U0001FAFF\u2300-\u23FF\u2600-\u27BF\u2B00-\u2BFF"
     "\uFE0E\uFE0F\u200D\u20E3]"
 )
 
